@@ -2,7 +2,7 @@
 
 中学生が高校入試にむけて5教科を復習するクイズゲーム。
 
-遊ぶ：https://mn55-hub.github.io/nyushi-hoshimeguri/
+遊ぶ：https://game.utatte-lab.com/
 
 - 名前やメールアドレスの登録はありません。
 - 遊んだ記録は、遊んだ機械の中にだけ残ります。
