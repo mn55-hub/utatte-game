@@ -118,7 +118,8 @@ input[type=date]{min-height:48px;border-radius:12px;border:2px solid var(--line)
 #story>svg{display:block;width:100%;height:100%;max-height:68vh}
 #story .in{max-width:560px;padding-top:6px}#story p{word-break:auto-phrase;font-size:19px;line-height:1.75;font-weight:700}#story .go{margin:18px 0 6px}
 .lk{display:block;margin:6px auto 0;min-height:44px;padding:6px 10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-#nq{align-items:center;margin:12px 0 0}#nq>span{font-weight:700;font-size:15px;margin-right:2px}
+#nq,#tyo{align-items:center;margin:12px 0 0}#nq>span,#tyo>span{font-weight:700;font-size:15px;margin-right:2px}
+.ty{display:flex;gap:10px;align-items:stretch}.ty input{flex:1;min-width:0;min-height:58px;padding:8px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:inherit;font:700 22px/1.3 system-ui,sans-serif}.ty input.ok{background:var(--okbg);border-color:var(--grn)}.ty input.ng{background:var(--ngbg);border-color:var(--red)}.ty .go{width:auto;flex:none;min-height:58px;font-size:18px;padding:8px 16px}
 #od{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;padding:8px 14px;margin-top:14px;border-radius:9px;background:#12153f;border:2px solid #6a70b8;line-height:1.35}#od>span{flex:1}#od b{display:block}#od small{display:block;font-size:14px;font-weight:700;color:var(--sub);word-break:auto-phrase}#od i{flex:none;width:54px;height:30px;border-radius:15px;background:#3d4285;position:relative}#od i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}#od[aria-pressed=true]{border-color:var(--go);background:#34399a}#od[aria-pressed=true] i{background:var(--go)}#od[aria-pressed=true] i::after{left:28px;background:var(--goink)}#od[aria-pressed=true] small{color:var(--ink)}
 #me{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 6px;border-radius:18px;background:var(--card);border:2px solid var(--line);margin-top:12px}
 #me>svg{flex:none;width:104px;height:104px}#me>span{flex:1}#me b{font-size:21px;line-height:1.25;display:block}#me em{font-style:normal;font-size:17px;color:var(--mid);margin-left:8px}#me .tt{color:var(--clr)}
@@ -159,6 +160,7 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
 .ls{list-style:none;margin:8px 0 0;padding:0}.ls li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:9px 0;border-bottom:2px solid var(--line)}
 .ls i{font-style:normal;font-weight:800;font-size:16px;border-radius:10px;padding:3px 10px}.ls i.p{background:var(--pb)}.ls i.o{background:var(--ob)}
 .tb{width:100%;border-collapse:collapse}.tb th,.tb td{border-bottom:2px solid var(--line);padding:9px 4px;text-align:left;font-size:21px;font-weight:700}.tb td{width:4em;font-size:26px;font-weight:800;text-align:center;background:var(--pb)}
+.vt th,.vt td{width:auto;font-size:18px;padding:7px 4px;text-align:left;background:none;overflow-wrap:anywhere}.vt td:first-child{color:var(--ink)}.vt td small{display:block;font-size:13px;font-weight:700;opacity:.8}
 .tb small,.mk small{display:block;font-size:15px;font-weight:500;color:var(--sub);line-height:1.45}
 .mk{margin-top:14px}.mk h4{margin:0 0 4px;font-size:17px;font-weight:800}.mk p{border-radius:12px;padding:8px 14px;margin-top:6px}.mk p.p{background:var(--pb)}.mk p.o{background:var(--ob)}#les .mk p.p b{color:var(--p)}#les .mk p.o b{color:var(--o)}.mk small{color:var(--ink)}
 .ng2{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px}.ng2 p{font-size:21px;font-weight:700;line-height:1.5}.ng2 p i{display:inline-block;width:1.2em;font-style:normal;font-weight:800;margin-right:10px;color:#ff9fae}.ng2 p+p i{color:#7fe3b4}.ng2 s{text-decoration-color:var(--red);text-decoration-thickness:3px}.ng2 small{font-size:16px;color:var(--sub);display:block;line-height:1.45}
@@ -238,6 +240,7 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
     <button class="go" id="today"></button>
     <button id="od" aria-pressed="false"></button>
     <div id="nq" class="tl" role="group" aria-label="1回の問題数"></div>
+    <div id="tyo" class="tl" role="group" aria-label="英語の答え方"></div>
     <button class="sb" id="resume" style="width:100%;margin-top:14px" hidden>さっきの続きから</button>
     <button id="sk" title="冒険の記録"></button>
     <button id="me" title="工房・自分の部屋"></button>
@@ -333,6 +336,8 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
 <script src="q7.js"></script>
 <script src="q8.js"></script>
 <script src="q9.js"></script>
+<script src="q10.js"></script>
+<script src="type.js"></script>
 <script src="tangen.js"></script>
 <script src="uta.js"></script>
 <script src="steps.js"></script>
@@ -382,8 +387,10 @@ const act = ids => { if (teiki()) { const on = new Set(S.tu); return ids.filter(
 // おでかけモード：計算がいる問題（tangen.js の KEI）を出さない。範囲や星の色は変えないで、出す問題をえらぶときだけ使う。この機械だけの設定
 let OD = false; try { OD = localStorage.getItem('nyushi_odekake') === '1'; } catch {}
 // 1回の問題数（5・10・15・20）と、動画のボタンを出すか。どちらもこの機械だけの設定で、遊んだ記録とは別にしまう
-const NQS = [5, 10, 15, 20]; let NQ = 10, VID = true; try { const v = +localStorage.getItem('nyushi_kazu'); if (NQS.includes(v)) NQ = v; VID = localStorage.getItem('nyushi_douga') !== '0'; } catch {}
-const setNQ = v => { NQ = v; try { localStorage.setItem('nyushi_kazu', String(v)); } catch {} }, setVID = v => { VID = v; try { localStorage.setItem('nyushi_douga', v ? '1' : '0'); } catch {} };
+const NQS = [5, 10, 15, 20]; let NQ = 10, VID = true, TYP = true; try { const v = +localStorage.getItem('nyushi_kazu'); if (NQS.includes(v)) NQ = v; VID = localStorage.getItem('nyushi_douga') !== '0'; TYP = localStorage.getItem('nyushi_type') !== '0'; } catch {}
+const setNQ = v => { NQ = v; try { localStorage.setItem('nyushi_kazu', String(v)); } catch {} }, setVID = v => { VID = v; try { localStorage.setItem('nyushi_douga', v ? '1' : '0'); } catch {} }, setTYP = v => { TYP = v; try { localStorage.setItem('nyushi_type', v ? '1' : '0'); } catch {} };
+// 英語のタイピング：TYPE[問題の番号]＝正解として受けつける答え（q10.js・type.js）。ボス戦と、スイッチがオフのときは4択
+const tyOf = id => TYP && typeof TYPE !== 'undefined' && TYPE[id], nrm = s => String(s).normalize('NFKC').toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim();
 // 計算がいる問題でも、手順カード（tejun.js）があるものは「解く順番をえらぶ問題」にして出す。te(番号)＝いまその形で出すか、rq(番号)＝その形の記録
 const te = i => OD && TEJUN[i], rq = i => te(i) ? S.hf[i] : S.r[i], half = i => S.hf[i]?.s > 0 && !(S.r[i]?.s > 0); // half＝手順はできて、計算ではまだ正解していない（半マル）
 const play = ids => OD ? act(ids).filter(i => !KEI.has(i) || TEJUN[i]) : act(ids), setOD = v => { OD = v; try { localStorage.setItem('nyushi_odekake', v ? '1' : '0'); } catch {} };
@@ -469,6 +476,7 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
   $('#today').innerHTML = a.length ? `今日の${a.length}問<small>${d ? `復習 ${d}問` : ''}${d && d < a.length ? '・' : ''}${d < a.length ? `新しい問題 ${a.length - d}問` : ''}</small>` : `好きな${Math.min(NQ, P.length)}問<small>今日の復習はおわり！</small>`;
   $('#today').onclick = () => start(a.length ? a : rest(P, [], NQ), 'day'); if (!P.length) { $('#today').innerHTML = `${teiki() ? 'テスト範囲' : '出題範囲'}をえらぶ<small>練習する単元に ✓をつけよう</small>`; $('#today').onclick = () => go('set'); if (act(ALL).length) { $('#today').innerHTML = 'この範囲は計算の問題だけ<small>おすと、おでかけモードをオフにするよ</small>'; $('#today').onclick = () => $('#od').click(); } }
   $('#od').ariaPressed = String(OD); $('#od').innerHTML = `<span><b>おでかけモード</b><small>${OD ? `計算のいらない ${P.length}問から出すよ` : '計算のいらない問題だけにする'}</small></span><i aria-hidden="true"></i>`;
+  $('#tyo').innerHTML = `<span>英語の答え方</span>${[[1, 'タイピング'], [0, '4択']].map(([v, n]) => `<button class="sb" data-y="${v}" aria-pressed="${!!v === TYP}">${n}</button>`).join('')}`;
   $('#nq').innerHTML = `<span>1回の問題数</span>${NQS.map(v => `<button class="sb" data-n="${v}" aria-pressed="${v === NQ}">${v}問</button>`).join('')}`;
   $('#rg').innerHTML = `出題範囲<b>${hani()}</b>`;
   const L = S.log[day()];
@@ -479,6 +487,7 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
 }
 const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : isle(+g.dataset.i); };
 $('#od').onclick = () => { setOD(!OD); const y = scrollY; home(); scrollTo(0, y); };
+$('#tyo').onclick = e => { const b = e.target.closest('[data-y]'); if (!b) return; setTYP(b.dataset.y === '1'); const y = scrollY; home(); scrollTo(0, y); };
 $('#nq').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; setNQ(+b.dataset.n); const y = scrollY; home(); scrollTo(0, y); };
 $('#map').addEventListener('click', tap); $('#map').addEventListener('keydown', tap);
 
@@ -506,7 +515,7 @@ function show() {
   $('#bar i').style.width = G.i / G.ids.length * 100 + '%'; $('#cnt').textContent = `${G.i + 1} / ${G.ids.length}`;
   $('#ql').textContent = `${DATA[q.si].n}　${uname(q)}${again ? '　もう一回！' : ''}`;
   BG('#quiz', DATA[q.si].k); preW(look(), [DATA[q.si].k, DATA[Q[G.ids[G.i + 1]]?.si ?? q.si].k]); $('#q').innerHTML = fmt(q.t); $('#fig').innerHTML = q.f || '';
-  const T = te(q.id), bsT = T && G.mode !== 'boss'; G.te = bsT ? 1 : 0; G.tp = []; if (bsT) { G.o = shuf([...T.s, T.d].map((_, i) => i)); cards(); } else $('#ops').innerHTML = G.o.map((c, k) => `<button class="op" data-c="${c}"><i>${ABC[k]}</i><span>${fmt(q.c[c])}</span></button>`).join('');
+  const T = te(q.id), bsT = T && G.mode !== 'boss'; G.te = bsT ? 1 : 0; G.tp = []; G.ty = !bsT && G.mode !== 'boss' && tyOf(q.id) ? 1 : 0; G.tv = ''; if (bsT) { G.o = shuf([...T.s, T.d].map((_, i) => i)); cards(); } else if (G.ty) $('#ops').innerHTML = `<form class="ty" id="tyf"><input id="ti" type="text" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="答えを英語で入力"><button class="go" id="tyb">こたえる</button></form><p class="sub" style="margin:6px 0 10px">英語で打ってね。大文字・小文字は気にしなくてOK</p>`; else $('#ops').innerHTML = G.o.map((c, k) => `<button class="op" data-c="${c}"><i>${ABC[k]}</i><span>${fmt(q.c[c])}</span></button>`).join('');
   $('#fb').hidden = true; $('#dk').hidden = $('#ops').hidden = false; clearInterval(tick); G.st = null; $('#stp').hidden = true;
   const kz = !G.te && ['su', 'ri'].includes(DATA[q.si].k), on1 = !G.te && !!STEP[q.id] && G.mode !== 'boss'; $('#mt').hidden = !kz; $('#sb1').hidden = !on1; $('#tl').hidden = !kz && !on1; if (!kz) $('#mm').hidden = true; else memoOn($('#mm'), MEMO, $('#mt')); $('#mm').wipe?.();
   if (G.lim != null) { clock(); tick = setInterval(clock, 500); } if (G.i === 0) HPW = 0; batt(opening(q), 0, { came: !G.i || Q[G.ids[G.i - 1]].si !== q.si });
@@ -550,15 +559,15 @@ function clock() { if (!G || G.lim == null) return clearInterval(tick); const no
 function answer(c) {
   if (!G || G.done || G.cut?.includes(c) || $('#ops').hidden) return; G.done = true;
   const id = G.ids[G.i], q = Q[id], ok = c === 0, again = G.i >= G.base;
-  let cn = 0; G.mn = null; if (!again && G.te) { cn = markT(id, ok); G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : '', 1]); beat(120); note(G); } else if (!again) { const nw = !S.r[id]; cn = mark(id, ok); if (ok && G.cut?.length) { const r = S.r[id]; G.hn++; r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st) { const r = S.r[id]; if (ok) { r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st.w) r.w = G.st.w; else delete r.w; } G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : q.c[c]]); beat(120); note(G); } else beat(120);
+  let cn = 0; G.mn = null; if (!again && G.te) { cn = markT(id, ok); G.coin += cn; G.log.push([id, ok, c < 0 ? 'わからない' : '', 1]); beat(120); note(G); } else if (!again) { const nw = !S.r[id]; cn = mark(id, ok); if (ok && G.cut?.length) { const r = S.r[id]; G.hn++; r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st) { const r = S.r[id]; if (ok) { r.s = Math.min(r.s, nw ? 1 : 2); r.d = day(1); } if (G.st.w) r.w = G.st.w; else delete r.w; } G.coin += cn; G.log.push([id, ok, c === -1 ? 'わからない' : c === -2 ? G.tv : q.c[c]]); beat(120); note(G); } else beat(120);
   let nk = 0; if (!ok && !again && RULE[id] && G.mode !== 'boss' && (G.rx || 0) < 3) { const s = shuf(play(nakama(id)).filter(i => !G.ids.includes(i))).sort((a, b) => (S.r[a]?.s ?? 1) - (S.r[b]?.s ?? 1))[0]; if (s) { G.ids.splice(Math.min(G.i + 2, G.base), 0, s); G.base++; G.rx = (G.rx || 0) + 1; nk = 1; } } // 似た問題を、すぐあとに1問足す
   if (!ok && G.mode !== 'boss' && !G.ids.slice(G.i + 1).includes(id)) G.ids.push(id);
   const [bm, dn, sm, fx] = strike(ok, q); batt(sm || bm, dn, fx); if (ok && $('#boss').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'smooth' });
-  if (G.te) cards(1, ok); else for (const b of document.querySelectorAll('.op')) { const v = +b.dataset.c; b.disabled = true; b.classList.add(v === 0 ? 'ok' : v === c ? 'ng' : 'dim'); }
+  if (G.ty) { const i = $('#ti'); if (i) { i.disabled = true; i.classList.add(ok ? 'ok' : 'ng'); if (c === -1) i.value = ''; } $('#tyb')?.setAttribute('hidden', ''); } if (G.te) cards(1, ok); else for (const b of document.querySelectorAll('.op')) { const v = +b.dataset.c; b.disabled = true; b.classList.add(v === 0 ? 'ok' : v === c ? 'ng' : 'dim'); }
   $('#dk').hidden = true; const f = $('#fb'); f.className = ok ? '' : 'ng'; f.hidden = false; 
-  f.querySelector('h3').innerHTML = ok ? `${!G.te ? '○ 正解！' : half(id) && !again ? `${HM} 半マル！ 手順は バッチリ` : '○ 手順は バッチリ！'}${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c < 0 ? (G.te ? '手順を見て覚えよう' : '答えを見て覚えよう') : '× ざんねん';
-  f.querySelector('p').innerHTML = `<span class="bm">${bm}</span>${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.te ? (ok ? '' : '<b>上の番号が、正しい順番だよ。</b><br>') + fmt(TEJUN[id].w) + (ok && half(id) ? '<br><b>おでかけモードをオフにして、計算でも正解したら、マルになるよ。</b>' : '') : G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : '') + (!RULE[id] || again ? '' : nk ? '<br><b>似た問題を、もう1問出すね。ルールをたしかめよう！</b>' : ok && S.r[id].s < 3 ? `<br><b>大事なルールなので、また出るよ。クリアまで、あと${3 - S.r[id].s}回。</b>` : ''));
-  if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.te || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; hold();
+  f.querySelector('h3').innerHTML = ok ? `${!G.te ? '○ 正解！' : half(id) && !again ? `${HM} 半マル！ 手順は バッチリ` : '○ 手順は バッチリ！'}${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c === -1 ? (G.te ? '手順を見て覚えよう' : '答えを見て覚えよう') : '× ざんねん';
+  f.querySelector('p').innerHTML = `<span class="bm">${bm}</span>${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.te ? (ok ? '' : '<b>上の番号が、正しい順番だよ。</b><br>') + fmt(TEJUN[id].w) + (ok && half(id) ? '<br><b>おでかけモードをオフにして、計算でも正解したら、マルになるよ。</b>' : '') : G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>${c === -2 ? `<span style="opacity:.85">あなたの答え：${esc(G.tv)}</span><br>` : ''}`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : '') + (!RULE[id] || again ? '' : nk ? '<br><b>似た問題を、もう1問出すね。ルールをたしかめよう！</b>' : ok && S.r[id].s < 3 ? `<br><b>大事なルールなので、また出るよ。クリアまで、あと${3 - S.r[id].s}回。</b>` : ''));
+  if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.te || !!G.ty || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; hold();
   $('#nx').focus({ preventScroll: true });
 }
 // ---------- 手順をえらぶ（おでかけモード） ----------
@@ -605,9 +614,10 @@ $('#stp').onclick = e => { const b = e.target.closest('.so'), g = G?.st; if (!b 
 function next() { if (!G || !G.done) return; beat(60); G.i++; G.i < G.ids.length ? show() : finish(); }
 $('#ops').onclick = e => { const b = e.target.closest('.op'); if (e.target.closest('#tg')) return judge(); if (!b) return; if (G?.te) tapT(+b.dataset.t); else answer(+b.dataset.c); };
 $('#dk').onclick = () => answer(-1); $('#nx').onclick = next;
+$('#ops').addEventListener('submit', e => { e.preventDefault(); if (!G || G.done || !G.ty) return; const i = $('#ti'), v = i.value; if (!nrm(v)) return i.focus(); G.tv = v.trim(); answer(TYPE[G.ids[G.i]].some(a => nrm(a) === nrm(v)) ? 0 : -2); });
 $('#luck').onclick = () => { const id = G.ids[G.i], r = S.r[id]; r.s = 0; r.x++; r.d = day(1); r.t = Date.now(); G.cb = 0; const L = S.log[day()]; if (L) L[1]--; G.log[G.log.length - 1] = [id, false, '勘で正解']; note(G); G.ids.push(id); next(); keep(); };
 $('#quit').onclick = () => { clearInterval(tick); beat(60); note(G); const a = G.lv, b = level(exp()); G.lv = b; if (G.done) { G.i++; G.done = false; } keep(); b > a ? lvUp(a, b, 'home') : go('home'); };
-document.addEventListener('keydown', e => { if ($('#quiz').hidden || e.metaKey || e.ctrlKey) return; const k = '12345'.indexOf(e.key); if (k >= 0 && G && !G.done) { if (G.te) tapT(G.o[k]); else if (k < 4) answer(G.o[k]); } });
+document.addEventListener('keydown', e => { if ($('#quiz').hidden || e.metaKey || e.ctrlKey || G?.ty || e.target.closest?.('input,textarea')) return; const k = '12345'.indexOf(e.key); if (k >= 0 && G && !G.done) { if (G.te) tapT(G.o[k]); else if (k < 4) answer(G.o[k]); } });
 $('#resume').onclick = () => { G = { coin: 0, t: Date.now(), pw: power(), lv: level(exp()), cb: 0, ...S.cur }; CT = 0; IS = G.si || 0; go('quiz'); show(); };
 
 // ---------- 学習ページ ----------

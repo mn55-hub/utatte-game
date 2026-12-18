@@ -225,4 +225,6 @@ const YOMI = { // 読み上げにくい字に、ふりがなを足す
 for (const i in FIXQ) if (OSA[i]) OSA[i] = [FIXQ[i][0], FIXQ[i][1] || OSA[i][1]];
 for (const i in YOMI) if (OSA[i]) OSA[i] = OSA[i].map(s => YOMI[i].reduce((v, [a, b]) => v.replace(a, b), s));
 for (const i in PLUS) if (OSA[i]) OSA[i] = [OSA[i][0], `${OSA[i][1]}（${PLUS[i]}）`];
+// 不規則動詞（q10.js、2026-12-18）：「〜の過去形は？」の形の問題だけ。文の中に入れる問題は、口で聞くと長いので入れない
+if (typeof EI10 !== 'undefined') for (const i in EI10) { const q = Q[i], m = q && /^「(\w+)（.+?）」の(過去形|過去分詞)は？$/.exec(q.t); if (!m) continue; const ok = (typeof TYPE !== 'undefined' && TYPE[i]) || [q.c[0]]; OSA[i] = [q.t, ok.length > 1 ? `${ok[0]}（${ok.slice(1).join('・')} もOK）` : ok[0]]; }
 }

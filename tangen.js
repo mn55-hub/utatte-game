@@ -17,6 +17,7 @@ const KEI = new Set();
     ['ei-zenchi', 1, '前置詞（in・on・at など）', '3-1 3-3 3-6 3-7 3-8 3-9 3-17 3-19 3-20'],
     ['ei-shinkou', 1, '現在進行形', '1-1 1-17'],
     ['ei-kako', 1, '過去形', '1-2 1-9 1-18 1-23 1-24'],
+    ['ei-fukisoku1', 1, '不規則動詞（過去形）', ''], // 2026-12-18 に足した単元。問題は q10.js
     ['ei-kaiwa1', 1, '会話（中1）', '6-1 6-2 6-32'],
     ['ei-mirai', 2, '未来の文（will・be going to）', '1-4 1-8 1-19'],
     ['ei-kakoshin', 2, '過去進行形・There is', '1-5 1-6 1-22 6-19'],
@@ -28,6 +29,7 @@ const KEI = new Set();
     ['ei-bunkei', 2, 'give・call などの文の形', '6-4 6-17 6-18'],
     ['ei-hikaku', 2, '比較', '2-1 2-2 2-6 2-7 2-16 2-17 2-18 2-19 2-22 6-22'],
     ['ei-ukemi', 2, '受け身', '2-3 2-8 2-20 2-21 2-23 6-23'],
+    ['ei-fukisoku2', 2, '不規則動詞（過去分詞）', ''], // 2026-12-18 に足した単元。問題は q10.js
     ['ei-howto', 2, 'how to・what to', '4-7 4-22'],
     ['ei-jukugo', 2, '熟語・前置詞（中2）', '3-2 3-10 3-16 3-18'],
     ['ei-kaiwa2', 2, '会話（中2）', '3-21 6-6 6-7 6-8 6-16 6-27 6-29 6-30 6-31 6-33 6-34'],
@@ -68,7 +70,7 @@ const KEI = new Set();
   for (const u in MOVE) for (const i of MOVE[u].split(' ')) mv[i] = u; Object.assign(mv, NEWU); // NEWU は q7.js の問題
   const put = (id, k, y, n, ids, f = '') => { const c = {}; for (const i of ids) { UOF[i] = id; c[G4[i]] = (c[G4[i]] || 0) + 1; }
     TAN.push({ id, k, y, f, n, ids, t: y ? +Object.keys(c).sort((a, b) => c[b] - c[a] || a - b)[0] : 0 }); }; // 学期は、入っている問題でいちばん多いもの
-  for (const [a, k] of [[KO, 'ko'], [EI, 'ei']]) for (const [id, y, n, s] of a) put(id, k, y, n, [...(s ? s.split(' ').map(i => k + i) : []), ...(typeof KO9 === 'undefined' ? [] : Object.keys(KO9).filter(i => KO9[i] === id))]); // KO9 は q9.js で足した国語の問題（古いページが残っていてもこわれないように）
+  for (const [a, k] of [[KO, 'ko'], [EI, 'ei']]) for (const [id, y, n, s] of a) put(id, k, y, n, [...(s ? s.split(' ').map(i => k + i) : []), ...[typeof KO9 === 'undefined' ? {} : KO9, typeof EI10 === 'undefined' ? {} : EI10].flatMap(o => Object.keys(o).filter(i => o[i] === id))]); // KO9 は q9.js で足した国語の問題（古いページが残っていてもこわれないように）
   for (const k of ['su', 'ri']) {
     const L = MANABI.filter(m => m.k === k).map(m => [m.id, m.y, NAME[m.id] || m.n, m.ids.filter(i => !mv[i] || mv[i] === m.id)]);
     for (const [id, kk, y, n, b] of ADD) if (kk === k) { const j = L.findIndex(x => x[0] === b); L.splice(j < 0 ? L.length : j, 0, [id, y, n, []]); }
