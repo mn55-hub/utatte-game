@@ -44,6 +44,7 @@ const KEI = new Set();
     ['ko-kaki', 0, '漢字の書き', '2-1 2-2 2-3 2-4 2-6 2-7 2-8 2-9 2-14 2-15 2-16 2-17 2-18 2-19 2-20 2-21'],
     ['ko-jukugo', 0, '熟語・部首・対義語', '2-5 2-10 2-11 2-12 2-13 2-22 2-23 2-24 2-25 5-10'],
     ['ko-kotowaza', 0, 'ことわざ・慣用句', '3-4 3-5 3-8 3-10 3-11 3-13 3-17 3-18 3-19'],
+    ['ko-yoji', 0, '四字熟語', ''], // 2026-12-18 に足した単元。問題は q9.js
     ['ko-bunsetsu', 1, '文節・主語と述語', '4-6 4-11 4-12 5-19'],
     ['ko-hinshi', 1, '品詞の見分け方', '4-1 4-2 4-3 4-10 4-13 4-14 4-15 4-26'],
     ['ko-hyougen', 1, '表現の工夫・つなぐ言葉', '5-4 5-9 5-11 5-12 5-18'],
@@ -67,7 +68,7 @@ const KEI = new Set();
   for (const u in MOVE) for (const i of MOVE[u].split(' ')) mv[i] = u; Object.assign(mv, NEWU); // NEWU は q7.js の問題
   const put = (id, k, y, n, ids, f = '') => { const c = {}; for (const i of ids) { UOF[i] = id; c[G4[i]] = (c[G4[i]] || 0) + 1; }
     TAN.push({ id, k, y, f, n, ids, t: y ? +Object.keys(c).sort((a, b) => c[b] - c[a] || a - b)[0] : 0 }); }; // 学期は、入っている問題でいちばん多いもの
-  for (const [a, k] of [[KO, 'ko'], [EI, 'ei']]) for (const [id, y, n, s] of a) put(id, k, y, n, s.split(' ').map(i => k + i));
+  for (const [a, k] of [[KO, 'ko'], [EI, 'ei']]) for (const [id, y, n, s] of a) put(id, k, y, n, [...(s ? s.split(' ').map(i => k + i) : []), ...(typeof KO9 === 'undefined' ? [] : Object.keys(KO9).filter(i => KO9[i] === id))]); // KO9 は q9.js で足した国語の問題（古いページが残っていてもこわれないように）
   for (const k of ['su', 'ri']) {
     const L = MANABI.filter(m => m.k === k).map(m => [m.id, m.y, NAME[m.id] || m.n, m.ids.filter(i => !mv[i] || mv[i] === m.id)]);
     for (const [id, kk, y, n, b] of ADD) if (kk === k) { const j = L.findIndex(x => x[0] === b); L.splice(j < 0 ? L.length : j, 0, [id, y, n, []]); }

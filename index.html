@@ -118,6 +118,7 @@ input[type=date]{min-height:48px;border-radius:12px;border:2px solid var(--line)
 #story>svg{display:block;width:100%;height:100%;max-height:68vh}
 #story .in{max-width:560px;padding-top:6px}#story p{word-break:auto-phrase;font-size:19px;line-height:1.75;font-weight:700}#story .go{margin:18px 0 6px}
 .lk{display:block;margin:6px auto 0;min-height:44px;padding:6px 10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#nq{align-items:center;margin:12px 0 0}#nq>span{font-weight:700;font-size:15px;margin-right:2px}
 #od{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;padding:8px 14px;margin-top:14px;border-radius:9px;background:#12153f;border:2px solid #6a70b8;line-height:1.35}#od>span{flex:1}#od b{display:block}#od small{display:block;font-size:14px;font-weight:700;color:var(--sub);word-break:auto-phrase}#od i{flex:none;width:54px;height:30px;border-radius:15px;background:#3d4285;position:relative}#od i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}#od[aria-pressed=true]{border-color:var(--go);background:#34399a}#od[aria-pressed=true] i{background:var(--go)}#od[aria-pressed=true] i::after{left:28px;background:var(--goink)}#od[aria-pressed=true] small{color:var(--ink)}
 #me{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 14px 8px 6px;border-radius:18px;background:var(--card);border:2px solid var(--line);margin-top:12px}
 #me>svg{flex:none;width:104px;height:104px}#me>span{flex:1}#me b{font-size:21px;line-height:1.25;display:block}#me em{font-style:normal;font-size:17px;color:var(--mid);margin-left:8px}#me .tt{color:var(--clr)}
@@ -236,6 +237,7 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
   <div class="in">
     <button class="go" id="today"></button>
     <button id="od" aria-pressed="false"></button>
+    <div id="nq" class="tl" role="group" aria-label="1回の問題数"></div>
     <button class="sb" id="resume" style="width:100%;margin-top:14px" hidden>さっきの続きから</button>
     <button id="sk" title="冒険の記録"></button>
     <button id="me" title="工房・自分の部屋"></button>
@@ -330,6 +332,7 @@ details{border:2px solid var(--line);border-radius:16px;background:var(--card);p
 <script src="rika.js"></script>
 <script src="q7.js"></script>
 <script src="q8.js"></script>
+<script src="q9.js"></script>
 <script src="tangen.js"></script>
 <script src="uta.js"></script>
 <script src="steps.js"></script>
@@ -378,6 +381,9 @@ const act = ids => { if (teiki()) { const on = new Set(S.tu); return ids.filter(
   return ids.filter(i => { const q = Q[i], k = DATA[q.si].k; return q.p ? on.includes(q.p) : un[k] ? un[k].includes(UOF[i]) : q.g <= upto(q.si); }); }; // 範囲の中の問題だけ（印が0の問題は、単元でえらんでいなければ、いつも入る）
 // おでかけモード：計算がいる問題（tangen.js の KEI）を出さない。範囲や星の色は変えないで、出す問題をえらぶときだけ使う。この機械だけの設定
 let OD = false; try { OD = localStorage.getItem('nyushi_odekake') === '1'; } catch {}
+// 1回の問題数（5・10・15・20）と、動画のボタンを出すか。どちらもこの機械だけの設定で、遊んだ記録とは別にしまう
+const NQS = [5, 10, 15, 20]; let NQ = 10, VID = true; try { const v = +localStorage.getItem('nyushi_kazu'); if (NQS.includes(v)) NQ = v; VID = localStorage.getItem('nyushi_douga') !== '0'; } catch {}
+const setNQ = v => { NQ = v; try { localStorage.setItem('nyushi_kazu', String(v)); } catch {} }, setVID = v => { VID = v; try { localStorage.setItem('nyushi_douga', v ? '1' : '0'); } catch {} };
 // 計算がいる問題でも、手順カード（tejun.js）があるものは「解く順番をえらぶ問題」にして出す。te(番号)＝いまその形で出すか、rq(番号)＝その形の記録
 const te = i => OD && TEJUN[i], rq = i => te(i) ? S.hf[i] : S.r[i], half = i => S.hf[i]?.s > 0 && !(S.r[i]?.s > 0); // half＝手順はできて、計算ではまだ正解していない（半マル）
 const play = ids => OD ? act(ids).filter(i => !KEI.has(i) || TEJUN[i]) : act(ids), setOD = v => { OD = v; try { localStorage.setItem('nyushi_odekake', v ? '1' : '0'); } catch {} };
@@ -459,19 +465,21 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
   const k = streak(), td = S.log[day()]?.[0] || 0;
   $('#fl').innerHTML = `<svg viewBox="-26 -32 52 62" aria-hidden="true">${flame(k.run)}</svg><b>${k.run}</b>日連続`; $('#fl').className = k.today ? '' : 'off';
   $('#cc').innerHTML = `${COIN} ${coins()}`; $('#toshop').textContent = room() ? '相棒をむかえる！' : goal()?.n === 0 ? '工房（作れるよ！）' : '工房・部屋';
-  meCard(k); const P = play(ALL), a = pick(P, 10), d = a.filter(rq).length, dAll = P.filter(isDue).length;
-  $('#today').innerHTML = a.length ? `今日の${a.length}問<small>${d ? `復習 ${d}問` : ''}${d && d < a.length ? '・' : ''}${d < a.length ? `新しい問題 ${a.length - d}問` : ''}</small>` : `好きな${Math.min(10, P.length)}問<small>今日の復習はおわり！</small>`;
-  $('#today').onclick = () => start(a.length ? a : rest(P, [], 10), 'day'); if (!P.length) { $('#today').innerHTML = `${teiki() ? 'テスト範囲' : '出題範囲'}をえらぶ<small>練習する単元に ✓をつけよう</small>`; $('#today').onclick = () => go('set'); if (act(ALL).length) { $('#today').innerHTML = 'この範囲は計算の問題だけ<small>おすと、おでかけモードをオフにするよ</small>'; $('#today').onclick = () => $('#od').click(); } }
+  meCard(k); const P = play(ALL), a = pick(P, NQ), d = a.filter(rq).length, dAll = P.filter(isDue).length;
+  $('#today').innerHTML = a.length ? `今日の${a.length}問<small>${d ? `復習 ${d}問` : ''}${d && d < a.length ? '・' : ''}${d < a.length ? `新しい問題 ${a.length - d}問` : ''}</small>` : `好きな${Math.min(NQ, P.length)}問<small>今日の復習はおわり！</small>`;
+  $('#today').onclick = () => start(a.length ? a : rest(P, [], NQ), 'day'); if (!P.length) { $('#today').innerHTML = `${teiki() ? 'テスト範囲' : '出題範囲'}をえらぶ<small>練習する単元に ✓をつけよう</small>`; $('#today').onclick = () => go('set'); if (act(ALL).length) { $('#today').innerHTML = 'この範囲は計算の問題だけ<small>おすと、おでかけモードをオフにするよ</small>'; $('#today').onclick = () => $('#od').click(); } }
   $('#od').ariaPressed = String(OD); $('#od').innerHTML = `<span><b>おでかけモード</b><small>${OD ? `計算のいらない ${P.length}問から出すよ` : '計算のいらない問題だけにする'}</small></span><i aria-hidden="true"></i>`;
+  $('#nq').innerHTML = `<span>1回の問題数</span>${NQS.map(v => `<button class="sb" data-n="${v}" aria-pressed="${v === NQ}">${v}問</button>`).join('')}`;
   $('#rg').innerHTML = `出題範囲<b>${hani()}</b>`;
   const L = S.log[day()];
-  $('#note').textContent = !saved ? 'この画面では記録を残せないみたい。別のブラウザで開いてみてね。' : dAll > 10 ? `復習を待っている問題が ${dAll}問あるよ。1回10問ずつで大丈夫。` : L ? `今日は ${L[0]}問 解いて、${L[1]}問 正解。` : 'まちがえた問題は、1日後・3日後・1週間後にまた出るよ。';
+  $('#note').textContent = !saved ? 'この画面では記録を残せないみたい。別のブラウザで開いてみてね。' : dAll > NQ ? `復習を待っている問題が ${dAll}問あるよ。1回${NQ}問ずつで大丈夫。` : L ? `今日は ${L[0]}問 解いて、${L[1]}問 正解。` : 'まちがえた問題は、1日後・3日後・1週間後にまた出るよ。';
   $('#resume').hidden = !(S.cur && S.cur.d === day() && S.cur.i < S.cur.ids.length && !(OD && S.cur.ids.slice(S.cur.i).some(i => KEI.has(i) && !(TEJUN[i] && S.cur.mode !== 'boss'))));
   const n = leftD(teiki() ? S.td : S.exam);
   $('#cd').textContent = teiki() ? (n > 0 ? `テストまで ${n}日` : n === 0 ? '今日がテスト！' : 'テストの日を入れる') : n > 0 ? `入試まで ${n}日` : n === 0 && S.exam ? '今日が本番！' : '入試の日を入れる';
 }
 const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : isle(+g.dataset.i); };
 $('#od').onclick = () => { setOD(!OD); const y = scrollY; home(); scrollTo(0, y); };
+$('#nq').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; setNQ(+b.dataset.n); const y = scrollY; home(); scrollTo(0, y); };
 $('#map').addEventListener('click', tap); $('#map').addEventListener('keydown', tap);
 
 // ---------- 星座（単元の一覧） ----------
@@ -479,12 +487,12 @@ $('#map').addEventListener('click', tap); $('#map').addEventListener('keydown', 
 const pbar = a => `<span class="pb" aria-hidden="true">${[[v => v >= 3, '--clr'], [v => v > 0 && v < 3, '--mid'], [v => v === 0, '--red']].map(([f, c]) => `<i style="width:${a.filter(i => S.r[i] && f(S.r[i].s)).length / a.length * 100}%;background:var(${c})"></i>`).join('')}</span>`;
 let IS = 0;
 function isle(i) { IS = i; const s = DATA[i], ids = play(s.u.flatMap(u => u.ids)), kz = OD && !ids.length && act(s.u.flatMap(u => u.ids)).length;
-  $('#it').textContent = s.n + 'の星座'; BG('#ib', s.k); $('#ib').innerHTML = `<svg viewBox="-130 -226 260 226">${palS1(look(), 'i', -62, -4, 118)}${heroS(look(), 'i', 36, -8, 190)}</svg>`; const p = pick(ids, 10), l = rest(ids, p, 10), v9 = upto(i);
+  $('#it').textContent = s.n + 'の星座'; BG('#ib', s.k); $('#ib').innerHTML = `<svg viewBox="-130 -226 260 226">${palS1(look(), 'i', -62, -4, 118)}${heroS(look(), 'i', 36, -8, 190)}</svg>`; const p = pick(ids, NQ), l = rest(ids, p, NQ), v9 = upto(i);
   $('#iall').innerHTML = `${l.length ? `${s.n}をまぜて${l.length}問` : kz ? 'おでかけモードで出せる問題がないよ' : 'いまは範囲に入っていないよ'}<small>${kz ? '地図の画面でオフにすると出るよ' : !l.length ? '出題範囲で単元をえらんでね' : teiki() ? 'テスト範囲から出るよ' : S.range.un[s.k] || s.k === 'sh' && S.range.sh ? 'えらんだ単元から出るよ' : v9 < 9 ? tn(v9) + 'の範囲から出るよ' : '復習の日がきた問題から出るよ'}</small>`; $('#iall').onclick = () => l.length ? start(l, 'isle') : go(kz ? 'home' : 'set');
   $('#ul').innerHTML = (teiki() ? TK[s.k].filter(u => S.tu.includes(u.id)) : s.u).map((u, j) => { const v = st(u.ids), a = act(u.ids), w = a.length > 12 ? 3 : 5, pn = play(u.ids).length, hn = a.filter(half).length; return `<button class="un" data-u="${u.id || j}"${v === 4 || !pn ? ' disabled' : ''}><i class="st s${v}">${MK[v]}</i><span><b>${u.n}</b><small class="sub">${NM[v]}${v === 4 ? '' : !pn ? '・計算の問題だけ' : pn < a.length ? `・おでかけ ${pn}問` : `・${a.length}問`}${v !== 4 && hn ? `<br><span class="hm">${HM} 半マル ${hn}問</span>` : ''}</small></span>${a.length > 15 ? pbar(a) : `<span class="dots" style="gap:${w > 3 ? 3 : 2}px" aria-hidden="true">${a.map(x => { const r = S.r[x]; const hf = half(x); return `<i class="${hf ? 'h' : r && r.s === 0 ? 'x' : ''}" style="width:${w}px;--h:${hf ? 50 : r ? Math.max(0, r.s) * 33.4 : 0}%"></i>`; }).join('')}</span>`}</button>`; }).join('');
   go('isle'); }
 $('#ul').onclick = e => { const b = e.target.closest('[data-u]'); if (b) unit(IS, b.dataset.u); };
-const unit = (i, j) => { const ids = play((DATA[i].u[j] || TAN.find(u => u.id === j)).ids); IS = +i; if (ids.length) start(shuf(rest(ids, pick(ids, 10), 10)), 'unit'); }; // 1回は10問まで
+const unit = (i, j) => { const ids = play((DATA[i].u[j] || TAN.find(u => u.id === j)).ids); IS = +i; if (ids.length) start(shuf(rest(ids, pick(ids, NQ), NQ)), 'unit'); }; // 1回は NQ 問まで
 
 // ---------- 問題 ----------
 let G = null, tick = 0;
@@ -606,17 +614,19 @@ $('#resume').onclick = () => { G = { coin: 0, t: Date.now(), pw: power(), lv: le
 const MOF = {}; MANABI.forEach(m => m.ids.forEach(i => { MOF[i] = m; }));
 // 動画とプリント（uta.js の表）
 const yt = (v, a, b) => `<a class="go" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">▶ ${a}<small>${b}</small></a>`;
-const uta = m => { const u = UTA[m.id]; if (!u) return '';
-  if (Array.isArray(u.v)) return `<div class="win ut"><h3>動画で見る</h3><p>YouTube の「${esc(u.by)}」の授業動画だよ。<br>見おわったら、ここにもどって、問題で確かめよう。</p>${u.v.map(([n, v, t]) => yt(v, esc(n), `約${t}分・YouTube が開くよ`)).join('')}${u.l ? `<a class="sb" href="https://www.youtube.com/playlist?list=${u.l}" target="_blank" rel="noopener">この分野の動画をもっと見る</a>` : ''}</div>`;
-  return `<div class="win ut"><h3>${u.by ? '動画で見る' : '歌で覚える'}</h3><p>${u.by ? `「${esc(u.n)}」（${esc(u.by)} さんの動画）` : `「${esc(u.n)}」を聞いて、プリントに書いて、さいごにゲームで確かめよう。`}</p><a class="go" href="https://www.youtube.com/watch?v=${u.v}" target="_blank" rel="noopener">▶ ${u.by ? '動画を見る' : '歌を聞く'}<small>YouTube が開くよ</small></a>${u.p ? `<a class="sb" href="https://drive.google.com/file/d/${u.p}/view" target="_blank" rel="noopener">ワークプリントを開く（こたえつき）</a>` : ''}</div>`; };
+// 動画は通信をたくさん使うので、ひとこと。おうちの人の画面で「動画のボタンを出さない」にすると、プリントだけ出す
+const WIFI = '<p class="sub" style="margin-top:6px">動画は通信をたくさん使うよ。Wi-Fi のときに見よう。</p>', PRT = u => u.p ? `<a class="sb" href="https://drive.google.com/file/d/${u.p}/view" target="_blank" rel="noopener">ワークプリントを開く（こたえつき）</a>` : '';
+const uta = m => { const u = UTA[m.id]; if (!u) return ''; if (!VID) return u.p ? `<div class="win ut"><h3>プリント</h3>${PRT(u)}</div>` : '';
+  if (Array.isArray(u.v)) return `<div class="win ut"><h3>動画で見る</h3><p>YouTube の「${esc(u.by)}」の授業動画だよ。<br>見おわったら、ここにもどって、問題で確かめよう。</p>${WIFI}${u.v.map(([n, v, t]) => yt(v, esc(n), `約${t}分・YouTube が開くよ`)).join('')}${u.l ? `<a class="sb" href="https://www.youtube.com/playlist?list=${u.l}" target="_blank" rel="noopener">この分野の動画をもっと見る</a>` : ''}</div>`;
+  return `<div class="win ut"><h3>${u.by ? '動画で見る' : '歌で覚える'}</h3><p>${u.by ? `「${esc(u.n)}」（${esc(u.by)} さんの動画）` : `「${esc(u.n)}」を聞いて、プリントに書いて、さいごにゲームで確かめよう。`}</p>${WIFI}<a class="go" href="https://www.youtube.com/watch?v=${u.v}" target="_blank" rel="noopener">▶ ${u.by ? '動画を見る' : '歌を聞く'}<small>YouTube が開くよ</small></a>${PRT(u)}</div>`; };
 const mrow = (m, s) => `<button class="un" data-m="${m.id}"><i class="st s2" aria-hidden="true">本</i><span><b>${m.n}</b><small class="sub">${s}</small></span></button>`;
 function manabi() { $('#mb').innerHTML = `<p class="sub">説明を読んだり、動画を見たりしてから、問題で確かめよう。</p>` + (teiki() && act(ALL).length ? `<section><h3>テスト範囲のページ</h3>${MANABI.filter(m => act(m.ids).length).map(m => mrow(m, `${DATA.find(s => s.k === m.k).n}・問題${act(m.ids).length}問・${NM[st(m.ids)]}`)).join('') || '<p class="sub">えらんだ単元の学習ページは、まだないよ。問題で練習しよう。</p>'}</section>` : '') + DATA.map(s => { const a = MANABI.filter(m => m.k === s.k); return a.length ? `<section><h3>${s.n}</h3>${[1, 2, 3].map(y => { const b = a.filter(m => m.y === y); return b.length ? `<details><summary>中${y}（${b.length}ページ）</summary>${b.map(m => mrow(m, `${UTA[m.id] ? UTA[m.id].by ? '動画つき・' : '歌とプリントつき・' : ''}問題${m.ids.length}問・${NM[st(m.ids)]}`)).join('')}</details>` : ''; }).join('')}</section>` : ''; }).join(''); }
 let LB = 'man';
 function lesson(id) {
   const m = MANABI.find(x => x.id === id), ex = m.ex || [], now = document.querySelector('main:not([hidden])').id; if (now !== 'les') LB = now === 'quiz' ? 'man' : now;
   $('#lt').textContent = m.n; const a0 = act(m.ids).length ? act(m.ids) : m.ids, ids = OD ? a0.filter(i => !KEI.has(i) || TEJUN[i]) : a0;
-  $('#lc').innerHTML = `${uta(m)}${m.body ? m.body(tako) : ''}${m.note ? `<p class="sub" style="margin-top:16px;font-size:16px">${m.note}</p>` : ''}${ex.length ? `<h3 class="hd">れんしゅう（${ex.length}問）</h3>` : ''}${ex.map(([q, c, e], i) => `<div class="ex" data-e="${i}"><p>${i + 1}．${fmt(q)}</p>${shuf([0, 1, 2]).map((k, j) => `<button class="op" data-c="${k}"><i>${ABC[j]}</i><span>${fmt(c[k])}</span></button>`).join('')}${m.k === 'su' ? '<button class="sb xm" aria-pressed="false" style="min-height:44px;font-size:16px;margin-bottom:8px">計算メモ</button><div class="mm" hidden></div>' : ''}<div aria-live="polite"></div></div>`).join('')}<p id="lr" role="status" style="margin:22px 0 12px;font-weight:700;text-align:center"></p>${ids.length ? `<button class="go" id="lg">ゲームの問題で確かめる<small>この項目の${ids.length}問${ids.length > 20 ? 'から10問' : ''}${OD && ids.length < a0.length ? '（おでかけモード）' : ''}</small></button>` : '<p class="sub">この項目は、計算の問題だけだよ。地図の画面でおでかけモードをオフにすると、解けるよ。</p>'}`;
-  if (ids.length) $('#lg').onclick = () => { IS = DATA.findIndex(s => s.k === m.k); start(shuf(ids.length > 20 ? rest(ids, pick(ids, 10), 10) : ids), 'unit'); };
+  $('#lc').innerHTML = `${uta(m)}${m.body ? m.body(tako) : ''}${m.note ? `<p class="sub" style="margin-top:16px;font-size:16px">${m.note}</p>` : ''}${ex.length ? `<h3 class="hd">れんしゅう（${ex.length}問）</h3>` : ''}${ex.map(([q, c, e], i) => `<div class="ex" data-e="${i}"><p>${i + 1}．${fmt(q)}</p>${shuf([0, 1, 2]).map((k, j) => `<button class="op" data-c="${k}"><i>${ABC[j]}</i><span>${fmt(c[k])}</span></button>`).join('')}${m.k === 'su' ? '<button class="sb xm" aria-pressed="false" style="min-height:44px;font-size:16px;margin-bottom:8px">計算メモ</button><div class="mm" hidden></div>' : ''}<div aria-live="polite"></div></div>`).join('')}<p id="lr" role="status" style="margin:22px 0 12px;font-weight:700;text-align:center"></p>${ids.length ? `<button class="go" id="lg">ゲームの問題で確かめる<small>この項目の${ids.length}問${ids.length > 20 ? `から${NQ}問` : ''}${OD && ids.length < a0.length ? '（おでかけモード）' : ''}</small></button>` : '<p class="sub">この項目は、計算の問題だけだよ。地図の画面でおでかけモードをオフにすると、解けるよ。</p>'}`;
+  if (ids.length) $('#lg').onclick = () => { IS = DATA.findIndex(s => s.k === m.k); start(shuf(ids.length > 20 ? rest(ids, pick(ids, NQ), NQ) : ids), 'unit'); };
   let n = 0, ok = 0;
   $('#lc').onclick = e => { const w = e.target.closest('.xm'); if (w) return memoOn(w.nextElementSibling, w.nextElementSibling.hidden, w); const b = e.target.closest('.op'); if (!b || b.disabled) return; const x = b.closest('.ex'), v = +b.dataset.c, y = v === 0, [, c, k] = ex[x.dataset.e];
     for (const o of x.querySelectorAll('.op')) { o.disabled = true; o.classList.add(o.dataset.c === '0' ? 'ok' : o === b ? 'ng' : 'dim'); }
@@ -631,7 +641,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-m]')
 const card = (id, mine, tj) => { const q = Q[id]; if (tj) return `<div class="ans"><p class="sub">${DATA[q.si].n}　${uname(q)}・手順</p><p>${fmt(q.t)}</p>${TEJUN[id].s.map((s, i) => `<p class="a">${i + 1}．${fmt(s)}</p>`).join('')}<p>${fmt(TEJUN[id].w)}</p>${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; return `<div class="ans"><p class="sub">${DATA[q.si].n}　${uname(q)}</p><p>${fmt(q.t)}</p>${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p><p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
 // 2問以上まちがえた項目は、結果のいちばん上で学習ページにさそう
 const guide = ng => { const c = MANABI.map(m => [m, ng.filter(x => m.ids.includes(x[0])).length]).filter(x => x[1] > (x[0].id === 'su-rule' ? 0 : 1)).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  return c.length ? `<section><h3>ここを復習しよう</h3>${c.map(([m, n]) => mrow(m, `${n}問まちがえたよ。${m.body ? '説明' : '動画'}を見てみよう`)).join('')}</section>` : ''; };
+  return c.length ? `<section><h3>ここを復習しよう</h3>${c.map(([m, n]) => mrow(m, `${n}問まちがえたよ。${m.body ? '説明' : VID ? '動画' : 'プリント'}を見てみよう`)).join('')}</section>` : ''; };
 const fin = (ks, win, rest) => `<div class="fld fin" style="--bgi:url(e/b_${ks.length === 1 ? ks[0] : 'home'}.webp)">${finale(look(), ks, win, rest)}</div>`;
 function finish() {
   clearInterval(tick); const g = G, late = g.late || [], ok = g.log.filter(x => x[1]).length, n = g.log.length, ng = g.log.filter(x => !x[1]); note(g, 1); G = null; S.cur = null;
@@ -685,7 +695,7 @@ function setting(first) {
   const tab = `<div class="tb2">${[['j', '受験モード'], ['t', '定期テストモード']].map(([m, a]) => `<button data-md="${m}" aria-pressed="${T === (m === 't')}">${a}</button>`).join('')}</div>`;
   const det = (s, body, sum) => `<details data-k="${s.k}"${OPEN.has(s.k) ? ' open' : ''}><summary>${s.n}${sum}</summary>${body}</details>`;
   if (T) { const ot = TAN.filter(u => u.y && u.y !== TY && S.tu.includes(u.id)).length;
-    $('#sb').innerHTML = `${tab}<p class="sub">✓をつけた単元だけが出るよ。「今日の10問」もボス戦も、テスト範囲の中から出るよ。</p>
+    $('#sb').innerHTML = `${tab}<p class="sub">✓をつけた単元だけが出るよ。「今日の問題」もボス戦も、テスト範囲の中から出るよ。</p>
 <section><h3>テストの日</h3><input type="date" id="tx2" aria-label="テストの日" value="${esc(S.td)}"><p class="sub" id="tx3">${tdMsg()}</p></section>
 <section><h3>テストに出る単元</h3><p class="sub">学校のワークや範囲表を見て、出る単元をおしてね。</p>
 <div class="tb2" style="margin-top:8px">${[1, 2, 3].map(y => `<button data-ty="${y}" aria-pressed="${y === TY}">中${y}</button>`).join('')}</div>${ot ? `<p class="sub">ほかの学年の単元も、${ot}こ えらんでいるよ。</p>` : ''}
@@ -725,7 +735,7 @@ $('#mod').onclick = e => { const b = e.target.closest('[data-md]'); if (b) { S.m
 function rev() {
   const un = DATA.flatMap((s, i) => s.u.map((u, j) => { const a = act(u.ids).map(x => S.r[x]).filter(Boolean); return { i, j, n: u.n, s: s.n, bad: a.filter(r => r.s === 0).length, x: a.reduce((t, r) => t + r.x, 0) }; })).filter(u => u.bad).sort((a, b) => b.bad - a.bad || b.x - a.x);
   const bad = act(ALL).filter(i => S.r[i] && S.r[i].s === 0).sort((a, b) => S.r[b].x - S.r[a].x), days = [...Array(7)].map((_, k) => day(k - 6)), mx = Math.max(10, ...days.map(d => S.log[d]?.[0] || 0));
-  $('#vb').innerHTML = `<section style="margin-top:0"><h3>次に復習するところ</h3>${un.length ? un.slice(0, 5).map(u => `<button class="un" data-x="${u.i}-${u.j}"><i class="st s1">!</i><span><b>${u.s}　${u.n}</b><small class="sub">まちがえたままの問題 ${u.bad}問</small></span></button>`).join('') : `<p class="sub">${Object.keys(S.r).length ? 'まちがえたままの問題は、今はないよ。' : 'まだ記録がないよ。「今日の10問」からはじめよう。'}</p>`}</section>
+  $('#vb').innerHTML = `<section style="margin-top:0"><h3>次に復習するところ</h3>${un.length ? un.slice(0, 5).map(u => `<button class="un" data-x="${u.i}-${u.j}"><i class="st s1">!</i><span><b>${u.s}　${u.n}</b><small class="sub">まちがえたままの問題 ${u.bad}問</small></span></button>`).join('') : `<p class="sub">${Object.keys(S.r).length ? 'まちがえたままの問題は、今はないよ。' : 'まだ記録がないよ。「今日の問題」からはじめよう。'}</p>`}</section>
 <section><h3>教科ごとの進みぐあい</h3>${DATA.map(s => { const a = act(s.u.flatMap(u => u.ids)); if (!a.length) return ''; const c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length, g = c(v => v >= 3), y = c(v => v > 0 && v < 3), r = c(v => v === 0); return `<div class="sj"><span>${s.n}</span><div><i style="width:${g / a.length * 100}%;background:var(--clr)"></i><i style="width:${y / a.length * 100}%;background:var(--mid)"></i><i style="width:${r / a.length * 100}%;background:var(--red)"></i></div><span>${g}/${a.length} ★</span></div>`; }).join('')}<p class="sub">金＝クリア、水色＝とちゅう、赤＝まちがえたまま${narrow() ? '。いまの出題範囲だけの数だよ。' : ''}</p></section>
 <section><h3>この1週間に解いた数</h3>${days.map(d => { const L = S.log[d] || [0, 0]; return `<div class="sj"><span>${+d.slice(5, 7)}/${+d.slice(8)}</span><div><i style="width:${L[1] / mx * 100}%;background:var(--grn)"></i><i style="width:${(L[0] - L[1]) / mx * 100}%;background:var(--red)"></i></div><span>${L[0]}問</span></div>`; }).join('')}</section>
 ${bad.length ? `<section><h3>まちがえた問題ノート（${bad.length}問）</h3>${bad.map(i => card(i)).join('')}</section>` : ''}
@@ -750,7 +760,7 @@ function clean(o) {
 $('#vb').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) { unit(...b.dataset.x.split('-')); } });
 
 // ---------- 冒険（ランク・コイン・お店・ロケット） ----------
-const MODE = { day: '今日の10問', isle: '星座の10問', unit: '単元の練習', boss: 'ボス戦' };
+const MODE = { day: '今日の問題', isle: '星座の問題', unit: '単元の練習', boss: 'ボス戦' };
 const power = (s = S) => Object.values(s.r).reduce((t, r) => t + (r.s >= 3 ? 3 : r.s >= 1 ? 1 : 0), 0); // マスタリー
 const coins = (s = S) => Math.max(0, s.earn + (s.got.includes('s3') ? 100 : 0) + (s.got.includes('s25') ? 300 : 0) - s.own.reduce((t, i) => t + IT[i].c, 0));
 const nkN = (p = palOf(), s = S) => s.nk[p]?.length || 0; // なかよし度
@@ -962,6 +972,7 @@ function oya() {
   const any = n => Object.keys(SHIPS[n].r).length; if (!any(OY)) OY = [1, 2, 3].find(any) || OY;
   $('#oc').innerHTML = `<div class="tb2">${[1, 2, 3].map(n => `<button data-o="${n}" aria-pressed="${n === OY}"${any(n) ? '' : ' disabled'}>ロケット${n}号</button>`).join('')}</div>${any(OY) ? as(SHIPS[OY], oyaBody) : '<p>まだ記録がないよ。ゲームをはじめると、ここに今日やったことや、つまずいているところが出るよ。</p>'}
 <p class="sub" style="margin-top:26px">${NET === 'ok' ? 'この記録は、同じClaudeのアカウントでゲームを開けば、ほかのスマホやタブレットでも見られるよ。ほかの人には見えないよ。' : NET === 'ng' ? 'いまは、ほかの機械の記録とつながっていないよ。この機械にある記録だけを出しているよ。' : 'ほかの機械の記録を確かめているよ。いま出ているのは、この機械にある記録だよ。'}</p>
+<section><h3>動画のボタン</h3><p class="sub">学習ページの動画は YouTube で開くので、通信をたくさん使うよ。気になるときはオフにしてね。オフにすると、プリントのボタンだけ出るよ。この機械だけの設定だよ。</p><button class="sb" id="vid" aria-pressed="${VID}" style="width:100%;margin-top:8px">${VID ? '動画のボタン：出している（おすとオフ）' : '動画のボタン：出していない（おすとオン）'}</button></section>
 <p class="sub" style="margin-top:22px;padding-top:14px;border-top:1px solid currentColor;font-size:13px;line-height:1.7">© 2026 うたって覚えるラボ<br>このゲームの絵・問題・文章は、うたって覚えるラボが作ったものです。おうちでの勉強には、自由に使ってください。<br>無断でコピーして配ること、売ること、ほかのアプリやサイトにのせることは、ご遠慮ください。<br>「動画で見る」の動画は、それぞれのチャンネルのものです。</p>`;
 }
 function oyaBody() {
@@ -985,7 +996,7 @@ ${tips.length ? `<section><h3>声かけのヒント</h3><ul class="tips">${tips.
 <div style="margin-top:12px">${DATA.map(s => { const a = s.u.flatMap(u => u.ids), c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length / a.length * 100; return `<div class="sj"><span>${s.n}</span><div><i style="width:${c(v => v >= 3)}%;background:var(--clr)"></i><i style="width:${c(v => v > 0 && v < 3)}%;background:var(--mid)"></i><i style="width:${c(v => v === 0)}%;background:var(--red)"></i></div><span>${a.filter(i => S.r[i]).length}/${a.length}</span></div>`; }).join('')}</div><p class="sub">右の数は、やった問題／全部の問題。金＝クリア（日をおいて、また正解できた）、水色＝とちゅう、赤＝まちがえたまま</p>
 ${S.boss.length ? `<p style="margin-top:8px">ボス戦の最高は ${Math.max(...S.boss.map(b => b[1]))}点、前回は ${S.boss.at(-1)[1]}点</p>` : ''}</section>`;
 }
-$('#oc').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) { OY = +b.dataset.o; oya(); } });
+$('#oc').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) { OY = +b.dataset.o; oya(); } if (e.target.closest('#vid')) { setVID(!VID); const y = scrollY; oya(); scrollTo(0, y); } });
 $('#tooya').onclick = () => go('oya'); $('#ob').onclick = () => go(SHIP ? 'home' : 'story');
 $('#story').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
