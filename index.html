@@ -391,6 +391,7 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
 <script src="q8.js"></script>
 <script src="q9.js"></script>
 <script src="q10.js"></script>
+<script src="q11.js"></script>
 <script src="type.js"></script>
 <script src="narabe.js"></script>
 <script src="manabi4.js"></script>
@@ -738,13 +739,13 @@ function lesson(id) {
 }
 $('#toman').onclick = () => go('man');
 // ---------- 特訓の部屋（2026-12-18）：覚えるものだけを、くり返し練習する。記録はふだんと同じ（新しい置き場所は作らない）。出題範囲は気にせず、ぜんぶ出す
-const TOKU = [['ko-kotowaza', 'ことわざ・慣用句'], ['ko-yoji', '四字熟語'], ['ei-fukisoku', '不規則動詞', ['ei-fukisoku1', 'ei-fukisoku2']], ['ko-yomi', '漢字の読み'], ['ko-kaki', '漢字の書き']];
+const TOKU = [['ko-kotowaza', 'ことわざ・慣用句'], ['ko-yoji', '四字熟語'], ['ei-fukisoku', '不規則動詞', ['ei-fukisoku1', 'ei-fukisoku2']], ['ko-yomi', '漢字の読み'], ['ko-kaki', '漢字の書き'], ['ko-naritachi', '漢字の成り立ち']];
 const tkIds = t => [...new Set((t[2] || [t[0]]).flatMap(k => TAN.find(u => u.id === k)?.ids || []))].filter(i => Q[i]);
 let TKL = null; // 一覧を見ている部屋
 const tkAns = q => { const m = /「([^」]*□[^」]*)」/.exec(q.t), a = q.c[0]; return m && [...a].length <= 2 ? `${m[1].replace('□', a)}（${a}）` : a; }; // 四字熟語などの□は、うめた形で見せる
 function toku() {
   $('#tkt').textContent = TKL ? TKL[1] + 'の一覧' : '特訓の部屋';
-  if (TKL) { const ids = tkIds(TKL); $('#tkc').innerHTML = `<p class="sub">問題と答えを、ならべて覚えよう。★＝クリア、！＝にがて</p>${ids.map(i => { const r = S.r[i], q = Q[i]; return `<div class="tkl"><i aria-label="${r ? r.s >= 3 ? 'クリア' : r.s === 0 ? 'にがて' : 'とちゅう' : 'まだ'}">${r ? r.s >= 3 ? '★' : r.s === 0 ? '！' : '・' : ''}</i><div><p>${fmt(q.t)}</p><p><b>${fmt(tkAns(q))}</b></p>${q.e ? `<p class="sub" style="font-size:15px">${fmt(q.e)}</p>` : ''}</div></div>`; }).join('')}<button class="go" data-tk="${TKL[0]}" style="margin-top:16px">この部屋の問題をはじめる（${NQ}問）</button>`; scrollTo(0, 0); return; }
+  if (TKL) { const ids = tkIds(TKL); $('#tkc').innerHTML = `<p class="sub">問題と答えを、ならべて覚えよう。★＝クリア、！＝にがて</p>${MANABI.some(m => m.id === TKL[0]) ? `<button class="sb" data-m="${TKL[0]}" style="display:block;width:100%;margin:10px 0 4px">まとめの表を見る</button>` : ''}${ids.map(i => { const r = S.r[i], q = Q[i]; return `<div class="tkl"><i aria-label="${r ? r.s >= 3 ? 'クリア' : r.s === 0 ? 'にがて' : 'とちゅう' : 'まだ'}">${r ? r.s >= 3 ? '★' : r.s === 0 ? '！' : '・' : ''}</i><div><p>${fmt(q.t)}</p><p><b>${fmt(tkAns(q))}</b></p>${q.e ? `<p class="sub" style="font-size:15px">${fmt(q.e)}</p>` : ''}</div></div>`; }).join('')}<button class="go" data-tk="${TKL[0]}" style="margin-top:16px">この部屋の問題をはじめる（${NQ}問）</button>`; scrollTo(0, 0); return; }
   const T2 = [...TOKU].sort((a, b) => (a[0][0] === 'e') - (b[0][0] === 'e'));
   $('#tkc').innerHTML = `<p class="sub">覚えるものを、ここでまとめて特訓しよう。</p><button class="go tkk" data-kz>計算の部屋<small>1回10問。少しずつ、楽に解けるようになるよ</small></button><div class="tkgr">` + T2.map((t, j) => { const ids = tkIds(t), n = ids.length, c = ids.filter(i => S.r[i]?.s >= 3).length, ng = ids.filter(i => S.r[i] && S.r[i].s === 0).length, w = T2.length % 2 && j === T2.length - 1;
     return `<div class="tkd${w ? ' w2' : ''}"><button data-tk="${t[0]}">${t[1]}<small>${c === n ? 'ぜんぶクリア！' : `クリア ${c}／${n}`}${ng ? `${w ? '　' : '<br>'}にがて ${ng}問` : ''}</small></button><button data-tl="${t[0]}">一覧を見る</button></div>`; }).join('') + `</div><p class="sub" style="margin-top:12px">名前をおすと、${NQ}問が はじまるよ。にがての問題と、まだ やっていない問題から出るよ。</p>`;
@@ -753,7 +754,7 @@ $('#tkc').onclick = e => { if (e.target.closest('[data-kz]')) return go('keisan'
   if (b.dataset.tl) { TKL = t; return toku(); } tkGo(t); };
 const tkGo = t => { IS = DATA.findIndex(s => s.k === t[0].slice(0, 2)); const ids = tkIds(t); start(shuf(rest(ids, shuf(ids.filter(i => S.r[i] && S.r[i].s === 0)).slice(0, NQ), NQ)), 'unit'); };
 $('#tkb').onclick = () => { if (TKL) { TKL = null; toku(); scrollTo(0, 0); } else go('home'); };
-$('#totoku').onclick = () => go('toku'); $('#lb').onclick = () => go(LB);
+$('#totoku').onclick = () => go('toku'); $('#lb').onclick = () => { const t = LB === 'toku' && TKL; go(LB); if (t) { TKL = t; toku(); } }; // 一覧から表を開いたときは、一覧にもどる
 document.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) lesson(b.dataset.m); });
 
 // ---------- 計算の部屋（2026-12-19）：毎回ちがう数で10問。問題とコツは keisan.js ----------
