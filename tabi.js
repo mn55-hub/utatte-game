@@ -25,6 +25,7 @@ const NKD = [[3, '相棒の装備を作れる'], [7, '3回つづけて正解す�
 // ---------- 絵 ----------
 const FX = { l_i: 173, l_a: 205, l_w: 222, r_i: 183, r_a: 215, r_w: 158, d_i: 165, d_a: 190, d_w: 235, c_i: 215, c_a: 190, c_w: 235, d_x: 165, c_x: 215 }; // 足もとのまん中
 const CHA = { d_i: [172, 92], d_a: [246, 104], d_w: [252, 122], c_i: [243, 104], c_a: [228, 74], c_w: [226, 133] }; // 星のかざりの場所
+for (const k in EM) if ('lr'.includes(k[0]) && EM[k].c_aka) EM[k].c_aurora = EM[k].c_aka; // 限定の色（オーロラ）の絵は、赤の絵と同じ場所に重ねる
 const eim = (f, r) => `<image href="e/${f}.webp" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`;
 const spark = (x, y, r, i) => `<g transform="translate(${x} ${y})"><path class="tw" style="animation-delay:${-i * .45}s" d="M0-${r}L${r * .24}-${r * .24} ${r} 0 ${r * .24} ${r * .24} 0 ${r}-${r * .24} ${r * .24}-${r} 0-${r * .24}-${r * .24}Z" fill="#fff"/></g>`;
 // 1人ぶんの絵。k＝人とポーズ（l_i など）、g＝装備、lv＝その段階、c＝布の色、ch＝星のかざり

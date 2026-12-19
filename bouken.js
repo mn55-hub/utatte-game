@@ -32,7 +32,7 @@ const ITEMS = [
   // 主人公（2人からえらぶ。言葉では説明しないで、絵だけでえらんでもらう）
   { id: 'h_l', t: 'hero', n: '青緑のマフラーの子' }, { id: 'h_r', t: 'hero', n: 'さんご色のマフラーの子' },
   // マフラーの色・剣の光・スカーフ（犬）・頭巾（猫）  col2＝色ちがいの絵の名前
-  { id: 'm_aka', t: 'muf', n: '赤', c: 200, col2: 'aka' }, { id: 'm_kon', t: 'muf', n: '紺', c: 200, col2: 'kon' }, { id: 'm_mura', t: 'muf', n: 'むらさき', c: 300, col2: 'mura' }, { id: 'm_kin', t: 'muf', n: '金', c: 800, col2: 'kin' }, { id: 'm_yoru', t: 'muf', n: '夜空', g: 's40', col2: 'yoru' },
+  { id: 'm_aka', t: 'muf', n: '赤', c: 200, col2: 'aka' }, { id: 'm_kon', t: 'muf', n: '紺', c: 200, col2: 'kon' }, { id: 'm_mura', t: 'muf', n: 'むらさき', c: 300, col2: 'mura' }, { id: 'm_kin', t: 'muf', n: '金', c: 800, col2: 'kin' }, { id: 'm_yoru', t: 'muf', n: '夜空', g: 's40', col2: 'yoru' }, { id: 'm_aurora', t: 'muf', n: 'オーロラ', fr: 2, col2: 'aurora' }, // fr＝友だちに教えた回数でもらえる（限定の色。絵は 絵の道具/限定の色.py）
   { id: 'i_meteor', t: 'ink', n: '流れ星の光', g: 's21' }, { id: 'i_gold', t: 'ink', n: '金の光', g: 's50' },
   { id: 'd_ao', t: 'sca', n: '青', c: 200, col2: 'ao' }, { id: 'd_mido', t: 'sca', n: '緑', c: 200, col2: 'mido' }, { id: 'd_mura', t: 'sca', n: 'むらさき', c: 300, col2: 'mura' },
   { id: 'c_aka', t: 'hod', n: '赤', c: 200, col2: 'aka' }, { id: 'c_mido', t: 'hod', n: '緑', c: 200, col2: 'mido' }, { id: 'c_kin', t: 'hod', n: 'からし色', c: 300, col2: 'kin' },

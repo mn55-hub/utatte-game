@@ -247,6 +247,339 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
 .hop,.tw,.fly{transform-box:fill-box;transform-origin:center}
 .hop{animation:hop .9s both}@keyframes hop{0%{opacity:0;transform:translateY(14px)}55%{opacity:1;transform:translateY(-8px)}100%{opacity:1;transform:none}}
 }
+/* コレクション（木のたなとガラスのケース）・友だちに教える */
+.cph{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}.cph b{font-size:24px;color:var(--clr)}.cph .pw{flex:1}
+.kfb{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin-bottom:14px;padding:8px 14px;border-radius:9px;border:2px solid var(--go);background:#34399a;font-weight:800;text-align:left}.kfb svg{flex:none;width:34px;height:40px}.kfb span{flex:1}.kfb small{display:block;font-size:14px;font-weight:700;color:var(--sub)}
+.case{padding:9px;border-radius:14px;background:linear-gradient(#c08a4c,#8a5a2b 40%,#6a4320);box-shadow:0 0 0 3px #2a1408,0 8px 22px #0008}
+.cin{position:relative;border-radius:7px;background:linear-gradient(165deg,#39439c,#232a6c 55%,#1c2158);box-shadow:inset 0 0 0 3px #2a1408,inset 0 10px 24px #0006;overflow:hidden;padding-bottom:6px}
+.cin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff0 0 22%,#ffffff17 22% 31%,#fff0 31% 36%,#ffffff0e 36% 39%,#fff0 39%)}
+.case h3{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 12px 2px;font-size:15px}.case h3 span{padding:0 12px;border-radius:5px;background:linear-gradient(#f3d98c,#d9ae52);color:#3a2408;box-shadow:0 2px 0 #7a5a1c}.case h3 small{font-size:14px;font-weight:700;color:#dfe3ff}
+.shf{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));grid-auto-rows:86px;margin:0 3px;background:repeating-linear-gradient(#0000 0 74px,#d7a15e 74px 77px,#9a6a34 77px 84px,#2a1408 84px 86px)}
+.shf button{position:relative;padding:5px 5px 14px;border-radius:9px;background:none}.shf svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #0007)}
+.kge svg,svg.kge{filter:brightness(0) opacity(.5)!important}.shf .kge::after{content:"？";position:absolute;left:0;right:0;top:20px;text-align:center;font-weight:800;font-size:22px;color:#ffffff66}
+.shf .sel{background:#ffffff26;outline:3px solid var(--go);outline-offset:-3px}
+#kinf{position:sticky;bottom:10px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:10px 12px;min-height:92px;background:#12153f;border:3px solid #fff;border-radius:9px;box-shadow:0 6px 18px #000a}
+#kinf>svg{flex:none;width:72px;height:72px}#kinf>span{flex:1 1 150px;font-weight:700}#kinf b{display:block;font-size:18px}#kinf small{display:block;font-size:15px;color:var(--sub);font-weight:700}#kinf .ok{color:#8ff0d0}#kinf .go{flex:1 1 100%;min-height:50px;font-size:17px}#kinf .nd{display:block;margin-top:2px}
+.frs{display:grid;gap:8px;margin:14px 0 8px}.frs div{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:9px;background:var(--card)}.frs svg{width:56px;height:56px}.frs b{display:block}.frs small{display:block;font-size:15px;color:var(--sub);font-weight:700}.frs em{font-style:normal;font-weight:800;font-size:14px;color:#8ff0d0}
+.kfb,#kinf,#tmc{word-break:auto-phrase}#tmm{margin:10px 0 0;font-weight:800;font-size:18px;color:var(--clr)}#tmm:empty{display:none}#tmc .go{margin-top:10px}#tmx{margin-top:12px}#tmx textarea{width:100%}#qrb{display:block;width:min(72vw,270px);margin:0 auto 8px;border-radius:12px}
+.jw{display:flex;gap:12px;align-items:center;margin-top:10px}.jm{flex:none;width:min(46%,190px);height:auto;background:#0d1440;border:2px solid #34388a;border-radius:10px}.jm *{vector-effect:non-scaling-stroke}.jl{fill:#4a52ad;stroke:#0d1440;stroke-width:1;stroke-linejoin:round}.jl.h1{fill:var(--yel)}.jl.h2{fill:var(--mid)}.jl.hx{fill:var(--red)}.jo{fill:none;stroke:#6a70b8;stroke-width:1.5}
+.jr{fill:none;stroke:var(--yel);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:jr 1.4s ease-out infinite}@keyframes jr{from{transform:scale(.6);opacity:1}to{transform:scale(1.25);opacity:.15}}@media (prefers-reduced-motion:reduce){.jr{animation:none}}
+.jxx{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}.jk{display:flex;flex-direction:column;gap:7px;font-size:17px;text-align:left}.jk b{display:flex;align-items:center;gap:4px 7px;flex-wrap:wrap;line-height:1.25}.jk b::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--yel)}.jk b.j2::before{background:var(--mid)}.jk b.jx::before{content:"×";background:none;color:var(--red);width:13px;height:auto;font-size:19px;line-height:1;text-align:center}.jk small{font-size:13px;font-weight:700;color:var(--sub)}
+.awf{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}.awf button{min-height:44px;padding:6px 14px;border-radius:22px;font-weight:800;font-size:16px;background:#191d55;border:2px solid #34388a;color:#d5d8ff}.awf button.on{background:var(--go);color:var(--goink);border-color:var(--go)}
+.awh,.awg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.awh{margin:10px 0 6px;font-weight:800;font-size:15px;color:var(--sub);text-align:center}.awk{min-height:58px;padding:6px 8px;border-radius:12px;font-weight:800;font-size:17px;line-height:1.3;background:#fff8e1;color:#2b1c00;border:3px solid var(--yel);text-align:center;word-break:auto-phrase}.awk.p{background:#e3f6ff;color:#06243a;border-color:var(--mid)}
+.awk.sel{outline:4px solid #fff;outline-offset:2px}.awk.ok{opacity:.5;background:var(--okbg);color:#d9fff0;border-color:var(--grn)}.awk.ura{font-size:0;background:#232a7a;border-color:#6a70b8}.awk.ura.p{border-style:dashed}.awk.ura::after{content:"？";font-size:24px;color:#d5d8ff}
+#awr{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0 8px 8px;padding:12px 14px max(14px,env(safe-area-inset-bottom));max-height:88vh;overflow:auto;border:3px solid #f3f4ff;border-radius:10px;background:var(--okbg)}#awr.ng{background:var(--ngbg)}#awr[hidden]{display:none}#awr>div{max-width:728px;margin:auto}#awr h3{font-size:22px;margin:0}#awr p{margin:4px 0 12px}#awr .go{display:block;width:100%}#awr .jm{width:min(52%,230px)}#awe{padding:16px}#awe .go,#awe .sb{display:block;width:100%;margin-top:10px}
+/*明るい色ここから*/
+body.aka{--bg:#fbf5e6;--card:#fffdf7;--ink:#1d2148;--sub:#565b8c;--line:#bdbad6;--okbg:#dcf3e6;--ngbg:#fde2e6;--sea:#e9e6f7;--sea2:#dcdcf5;--amb:#a35a00;color-scheme:light}
+body.aka{background:radial-gradient(circle at 12px 18px,#ffffff55 0 1px,#faf6ed00 1.5px) 0 0/173px 211px,radial-gradient(circle at 80px 130px,#ffffff44 0 1px,#faf6ed00 1.5px) 0 0/127px 157px,var(--bg);color:var(--ink)}
+body.aka button,body.aka input,body.aka textarea{color:inherit}
+body.aka button{border:0;background:none}
+body.aka button:focus-visible,body.aka input:focus-visible,body.aka select:focus-visible,body.aka g:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+body.aka .go{background:var(--go);color:var(--goink);box-shadow:0 4px 0 color-mix(in srgb,var(--go),#000 30%)}
+body.aka .go:active{box-shadow:0 1px 0 color-mix(in srgb,var(--go),#faf6ed 30%)}
+body.aka .sb{background:var(--card);border:2px solid var(--line)}
+body.aka .sub{color:var(--sub)}
+body.aka .st{color:#1c1f4a;background:#d7d8ec}
+body.aka .s1{background:var(--red)!important;color:#1c1f4a!important}
+body.aka .s2{background:var(--mid)!important;color:#08263a!important}
+body.aka .s3{background:var(--clr)!important;color:#3a2600!important}
+body.aka #quiz::before{background:linear-gradient(#f8f3e8c7,#f8f3e8db),var(--bgi,none) center/cover}
+body.aka .top{background:var(--sea);border-bottom:2px solid #d5d6ef}
+body.aka .bk{background:#d3d5ee}
+body.aka .un{background:var(--card);border:2px solid var(--line)}
+body.aka .dots i{background:var(--line)}
+body.aka .dots i::after{background:var(--clr)}
+body.aka .dots i.x{background:var(--red)}
+body.aka .dots i.h::after{background:var(--go)}
+body.aka .hm{color:var(--amb)}
+body.aka .op.tj>i{background:transparent;border:2px dashed #9298d1}
+body.aka .op.tj.on{border-color:var(--go)}
+body.aka .op.tj.on>i{background:var(--go);color:var(--goink);border:0}
+body.aka .op.tj.ok>i{background:var(--grn);border:0}
+body.aka .op.tj small{color:var(--sub)}
+body.aka #tq{color:var(--amb)}
+body.aka #tg:disabled{background:#d7d8ec;color:#1c1f4a;box-shadow:none}
+body.aka .un .pb{border:2px solid var(--line);background:var(--bg)}
+body.aka #bar{background:#faf6ed66}
+body.aka #bar i{background:var(--go)}
+body.aka .fr i+i,body.aka .fr em+em{border-top:2px solid}
+body.aka #fig text,body.aka .ans text,body.aka .fg text{fill:var(--ink)}
+body.aka #fig text.w{fill:#1c1f4a}
+body.aka #fig .l,body.aka .ans .l,body.aka .fg .l{stroke:var(--sub);fill:none}
+body.aka #fig .m,body.aka .ans .m,body.aka .fg .m{stroke:var(--ink);fill:none}
+body.aka #fig .c,body.aka .ans .c,body.aka .fg .c{stroke:var(--amb);fill:none}
+body.aka #fig .f,body.aka .ans .f,body.aka .fg .f{fill:#67c3ea55}
+body.aka #fig .f2{fill:var(--red)}
+body.aka #fig circle:not([class]),body.aka .fg circle:not([class]){fill:var(--ink)}
+body.aka .op,body.aka .so{border:2px solid var(--line);background:var(--card)}
+body.aka .op>i,body.aka .so>i{background:var(--deep);color:#1c1f4a}
+body.aka .op.ok{background:var(--okbg);border-color:var(--grn)}
+body.aka .op.ok>i{background:var(--grn)}
+body.aka .op.ng{background:var(--ngbg);border-color:var(--red)}
+body.aka .op.ng>i{background:var(--red)}
+body.aka #fb{border-top:4px solid var(--grn);background:var(--okbg)}
+body.aka #fb.ng{border-color:var(--red);background:var(--ngbg)}
+body.aka #luck{background:none;border:0;text-decoration:underline}
+body.aka .tl .sb[aria-pressed=true]{background:#d2d3f0;border-color:var(--go)}
+body.aka .mm canvas{background:linear-gradient(#cfd8ee 1px,#faf6ed00 1px) 0 0/100% 28px,linear-gradient(90deg,#cfd8ee 1px,#faf6ed00 1px) 0 0/28px 100%,#fffdf6}
+body.aka .mm>div button{border:2px solid #7075b2;background:#f8f2e6}
+body.aka .mm>div button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}
+body.aka #stp h3{color:var(--amb)}
+body.aka #stp .kz{background:var(--ngbg)}
+body.aka #stp li{background:var(--okbg)}
+body.aka #stp li b{color:var(--amb)}
+body.aka .ut .go,body.aka .ut .sb{text-decoration:none}
+body.aka .ut .go{color:var(--goink)}
+body.aka .ut .sb{color:var(--ink)}
+body.aka .ans{border-top:2px solid var(--line)}
+body.aka .ans .a{color:#8e570b}
+body.aka .sj>div{background:var(--card);border:2px solid var(--line)}
+body.aka .gr button{border:2px solid var(--line);background:var(--card)}
+body.aka .gr button.in2{background:#d2d3f0;border-color:#252963}
+body.aka .gr button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}
+body.aka .tp button{border:2px solid var(--line);background:var(--bg);color:var(--sub)}
+body.aka .tp button[aria-pressed=true]{background:#d2d3f0;border-color:#252963;color:var(--ink)}
+body.aka .yr button{text-decoration:underline}
+body.aka .fd{color:var(--sub)}
+body.aka select{border:2px solid var(--line);background:var(--card);color:inherit}
+body.aka #so:disabled{background:#d7d8ec;color:#1c1f4a;box-shadow:none}
+body.aka textarea{border:2px solid var(--line);background:var(--card)}
+body.aka input[type=date]{border:2px solid var(--line);background:var(--card)}
+body.aka .lk{text-decoration:underline}
+body.aka .wl{border:2px dashed var(--line);background:var(--card)}
+body.aka .wl.ok{border:2px solid var(--grn);background:var(--okbg)}
+body.aka .wl.ng{border:2px solid var(--red);background:var(--ngbg)}
+body.aka .wb{border:2px solid var(--line);background:var(--card);color:inherit}
+body.aka .ty input{border:2px solid var(--line);background:var(--card);color:inherit}
+body.aka .ty input.ok{background:var(--okbg);border-color:var(--grn)}
+body.aka .ty input.ng{background:var(--ngbg);border-color:var(--red)}
+body.aka #me{background:var(--card);border:2px solid var(--line)}
+body.aka #me em{color:#0b6fa8}
+body.aka #me .tt{color:var(--amb)}
+body.aka #sk{background:var(--card);border:2px solid var(--line)}
+body.aka #sk .h small{color:var(--sub)}
+body.aka .s4 small{color:var(--sub)}
+body.aka .cal>b{color:var(--sub)}
+body.aka .cal>span{background:var(--card)}
+body.aka .cal small{color:var(--sub)}
+body.aka .cal .now{outline:2px solid var(--go)}
+body.aka .cal u{text-decoration:none;color:var(--sub)}
+body.aka .fz>span{background:var(--card)}
+body.aka .fz small{color:var(--sub)}
+body.aka .fz .no b{color:var(--sub)}
+body.aka .rw{border-bottom:2px solid var(--line)}
+body.aka .rw small{color:var(--sub)}
+body.aka .rw em{color:var(--amb)}
+body.aka .ln{background:#06c755;color:#04250f;text-decoration:none}
+body.aka .pv{background:var(--card);border:2px solid var(--line)}
+body.aka .pw{background:var(--bg);border:2px solid var(--line)}
+body.aka .pw i{background:var(--grn)}
+body.aka #me small,body.aka .sc small{color:var(--sub)}
+body.aka .sc{background:var(--card);border:2px solid var(--line)}
+body.aka .sc[aria-pressed=true]{border-color:var(--go);border-width:3px}
+body.aka #sa .go:disabled{background:var(--line);color:var(--ink);box-shadow:none}
+body.aka .tb2 button{border:2px solid var(--line);background:var(--card)}
+body.aka .tb2 button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--goink)}
+body.aka .gd button{border:2px solid var(--line);background:var(--card)}
+body.aka .gd .sel{border-color:var(--go);border-width:3px}
+body.aka .rk{background:var(--okbg)}
+body.aka .nowb{background:var(--card);border:2px solid var(--line)}
+body.aka .hs{border-bottom:2px solid var(--line)}
+body.aka .hs small{color:var(--sub)}
+body.aka details{border:2px solid var(--line);background:var(--card)}
+body.aka .tips li{background:var(--okbg)}
+body.aka .tkb{background:var(--line)}
+body.aka .tkb i{background:var(--go)}
+body.aka #oki{background:#f8f3e7d9}
+body.aka #oki h2{outline:0}
+body.aka .owr{color:var(--amb)}
+body.aka .ol li{border-top:2px solid #d5d6ef}
+body.aka .ol li>i{background:var(--go);color:var(--goink)}
+body.aka .ol small{color:var(--sub)}
+body.aka .ky{background:#f3f4ff;color:#1d2148}
+body.aka #oki .go{text-decoration:none}
+body.aka #obar{background:var(--go);color:var(--goink)}
+body.aka #obar b{background:var(--goink);color:#1c1f4a}
+body.aka .duo button{background:#f8f2e6;border:2px solid #7075b2}
+body.aka #mdot{background:var(--go)}
+body.aka #note{color:var(--sub)}
+body.aka #note b{color:var(--ink)}
+body.aka #dq{color:var(--amb)}
+body.aka #today .ds i{border:2px solid var(--goink)}
+body.aka #today .ds i.on{background:var(--goink)}
+body.aka #today.more{background:#f8f2e6;color:var(--ink);border:3px solid #7075b2;box-shadow:none}
+body.aka #nwb{background:var(--go);color:var(--goink)}
+body.aka #nxg>*{border:2px dashed #7075b2}
+body.aka #nxg small{background:#d2d3f0}
+body.aka #nxg button::after{border-left:8px solid var(--go);border-block:5px solid transparent}
+body.aka .tkd{background:#f8f3e7f0;border:3px solid #1c1f4a}
+body.aka .tkd small{color:var(--sub)}
+body.aka .tkd button+button{border-top:2px solid #d5d6ef;color:#1c1f4a;background:#f7f1e3}
+body.aka .ori summary::after{color:var(--amb)}
+body.aka .ori summary small{color:var(--sub)}
+body.aka .ori>.ans{border-top:0}
+body.aka .gl2{color:var(--sub)}
+body.aka .yk{border:2px dashed #7075b2}
+body.aka .yk small{color:var(--sub)}
+body.aka .aq b{color:var(--amb)}
+body.aka #odn{border:2px solid var(--go);background:#f8f2e6}
+body.aka #odn small{color:var(--sub)}
+body.aka .mn button{background:#f8f2e6;border:2px solid #7075b2}
+body.aka .mn button::after{border-left:9px solid var(--go);border-block:6px solid transparent}
+body.aka .mn small{color:var(--sub)}
+body.aka .mn em{background:var(--go);color:var(--goink)}
+body.aka .mn button:active,body.aka .duo button:active{background:#d2d3f0}
+body.aka .kr{border-color:var(--go)}
+body.aka .kl i{color:var(--amb)}
+body.aka .kn i{background:var(--line)}
+body.aka .kn .o{background:var(--grn)}
+body.aka .kn .x{background:var(--red)}
+body.aka .kn .c{background:var(--go)}
+body.aka .kb{border:3px solid var(--line);background:#f8f2e6}
+body.aka .kb.on{border-color:var(--go)}
+body.aka .kb.ok{border-color:var(--grn);background:var(--okbg)}
+body.aka .kb.ng{border-color:var(--red);background:var(--ngbg)}
+body.aka .kf i{background:currentColor}
+body.aka .kx{color:#8e570b}
+body.aka .kc{border:2px solid #7075b2;background:#f8f2e6}
+body.aka .kc:active{background:#d2d3f0}
+body.aka .tkl{border-bottom:2px solid var(--line)}
+body.aka .tkl>i{color:var(--amb)}
+body.aka #les .p{color:var(--p)}
+body.aka #les .o{color:var(--o)}
+body.aka #les .en{color:var(--ink)}
+body.aka #les .en b{color:inherit}
+body.aka .cd>*{color:var(--ink)}
+body.aka .cd h3,body.aka .cd .en b{color:inherit!important}
+body.aka .cd.p{background:var(--pb)}
+body.aka .cd.o{background:var(--ob)}
+body.aka .cd.p .en b{color:var(--p)!important}
+body.aka .cd.o .en b{color:var(--o)!important}
+body.aka .cd svg{color:var(--ink)}
+body.aka .cd svg>text{fill:var(--ink)}
+body.aka .pt{background:var(--card);border:2px solid var(--line)}
+body.aka .ls li{border-bottom:2px solid var(--line)}
+body.aka .ls i.p{background:var(--pb)}
+body.aka .ls i.o{background:var(--ob)}
+body.aka .tb th,body.aka .tb td{border-bottom:2px solid var(--line)}
+body.aka .tb td{background:var(--pb)}
+body.aka .vt th,body.aka .vt td{background:none}
+body.aka .mc{border-bottom:2px solid var(--line)}
+body.aka .vt td:first-child{color:var(--ink)}
+body.aka .tb small,body.aka .mk small{color:var(--sub)}
+body.aka .mk p.p{background:var(--pb)}
+body.aka .mk p.o{background:var(--ob)}
+body.aka #les .mk p.p b{color:var(--p)}
+body.aka #les .mk p.o b{color:var(--o)}
+body.aka .mk small{color:var(--ink)}
+body.aka .ng2{border:2px solid var(--line)}
+body.aka .ng2 p i{color:#8e0b20}
+body.aka .ng2 p+p i{color:#1b7e4f}
+body.aka .ng2 s{text-decoration-color:var(--red)}
+body.aka .ng2 small{color:var(--sub)}
+body.aka .ex .kz{background:var(--okbg)}
+body.aka .ex .kz.ng{background:var(--ngbg)}
+body.aka .ml{text-decoration:underline}
+body.aka .win,body.aka #me,body.aka #sk,body.aka .nowb,body.aka .rk,body.aka .sc,body.aka .pv,body.aka #fb{background:#f8f3e7f0;border:3px solid #1c1f4a;box-shadow:inset 0 0 0 2px #f8f3e7,inset 0 0 0 3px #7075b2}
+body.aka .sc[aria-pressed=true]{border-color:var(--go)}
+body.aka .sb,body.aka .un,body.aka .op,body.aka .so,body.aka .gd button,body.aka .gr button,body.aka .tp button,body.aka .tb2 button,body.aka .pt,body.aka .ng2,body.aka .pg button,body.aka details{border-color:#7075b2;background-color:#f8f2e6}
+body.aka .go{border:3px solid #1c1f4a}
+body.aka .top{background:#f8f3e7;border-bottom:3px solid #1c1f4a}
+body.aka .gd .sel,body.aka .pg button[aria-pressed=true]{border-color:var(--go)}
+body.aka .pg button[aria-pressed=true]{background:#d2d3f0}
+body.aka .tb2 button[aria-pressed=true],body.aka .gr button[aria-pressed=true]{background:var(--go);border-color:var(--go)}
+body.aka .tp button[aria-pressed=true],body.aka .gr button.in2{background:#d2d3f0}
+body.aka .op.ok{background:var(--okbg);border-color:var(--grn)}
+body.aka .op.ng{background:var(--ngbg);border-color:var(--red)}
+body.aka .cmd button::before,body.aka .cu::before,body.aka .c3 button::before{border-left:10px solid var(--go);border-block:6px solid transparent}
+body.aka .cmd button:active{background:#d2d3f0}
+body.aka #hp{background:#dadbef;border:2px solid #1c1f4a}
+body.aka #hp i{background:linear-gradient(#ffe9a0,#e7b568)}
+body.aka .c3 button[aria-pressed=true]{background:#d2d3f0}
+body.aka .c3 small{color:var(--sub)}
+body.aka .c3 button:disabled{color:var(--sub)}
+body.aka .op.cut{text-decoration:line-through}
+body.aka #fb{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--okbg),inset 0 0 0 3px var(--grn)}
+body.aka #fb.ng{border-color:#1c1f4a;background:var(--ngbg);box-shadow:inset 0 0 0 2px var(--ngbg),inset 0 0 0 3px var(--red)}
+body.aka #fb .bm{color:var(--amb)}
+body.aka #lv{background:radial-gradient(circle at 50% 32%,#f7f1e3cc,#f8f3e800 58%),linear-gradient(#f8f3e880,#f8f3e8d0),url(e/b_home.webp) center/cover}
+body.aka #lv h2{color:var(--amb);text-shadow:0 3px 0 #f7f2e5,0 0 18px #faf6ed}
+body.aka #lv .lvn i{color:var(--amb)}
+body.aka .fld{border:3px solid #1c1f4a;background:var(--bgi) 50% 88%/cover #f7f1e3}
+body.aka .sl1 path{fill:none}
+body.aka .dm{fill:#1c1f4a;stroke:#f8f3e6}
+body.aka .mts small{color:var(--sub)}
+body.aka .nd .no{color:#8e0b14}
+body.aka .gd .sv{color:var(--amb)}
+body.aka #sa .go+.go{background:#f8f2e6;color:var(--ink);border-color:#7075b2;box-shadow:none}
+body.aka .hc button{border:3px solid #7075b2;background:#f8f2e6d9}
+body.aka .hc button[aria-pressed=true]{border-color:var(--go);background:#d2d3f0}
+body.aka #lu .ev{color:var(--amb)}
+body.aka .cph b{color:var(--amb)}
+body.aka .kfb{border:2px solid var(--go);background:#d2d3f0}
+body.aka .kfb small{color:var(--sub)}
+body.aka .case{background:linear-gradient(#b78955,#f1e2d3 40%,#f3e4d7);box-shadow:0 0 0 3px #2a1408,0 8px 22px #faf6ed88}
+body.aka .cin{background:linear-gradient(165deg,#d2d5ef,#d7daf2 55%,#f7f1e2);box-shadow:inset 0 0 0 3px #2a1408,inset 0 10px 24px #faf6ed66}
+body.aka .cin::after{background:linear-gradient(112deg,#fff0 0 22%,#ffffff17 22% 31%,#fff0 31% 36%,#ffffff0e 36% 39%,#fff0 39%)}
+body.aka .case h3 span{background:linear-gradient(#f3d98c,#d9ae52);color:#3a2408;box-shadow:0 2px 0 #7a5a1c}
+body.aka .case h3 small{color:#1c1f4a}
+body.aka .shf{background:repeating-linear-gradient(#faf6ed00 0 74px,#cea067 74px 77px,#f0e2d2 77px 84px,#2a1408 84px 86px)}
+body.aka .shf button{background:none}
+body.aka .shf .kge::after{color:#1c1f4a66}
+body.aka .shf .sel{background:#ffffff26;outline:3px solid var(--go);outline-offset:-3px}
+body.aka #kinf{background:#f8f2e6;border:3px solid #1c1f4a;box-shadow:0 6px 18px #faf6edaa}
+body.aka #kinf small{color:var(--sub)}
+body.aka #kinf .ok{color:#128760}
+body.aka .frs div{border:2px solid var(--line);background:var(--card)}
+body.aka .frs small{color:var(--sub)}
+body.aka .frs em{color:#128760}
+body.aka #tmm{color:var(--amb)}
+body.aka .jm{background:#f8f2e6;border:2px solid #d5d6ef}
+body.aka .jl{fill:#5158a6;stroke:#f8f2e6}
+body.aka .jl.h1{fill:var(--yel)}
+body.aka .jl.h2{fill:var(--mid)}
+body.aka .jl.hx{fill:var(--red)}
+body.aka .jo{fill:none;stroke:#7075b2}
+body.aka .jr{fill:none;stroke:var(--amb)}
+body.aka .jxx{stroke:#1c1f4a;fill:none}
+body.aka .jk b::before{background:var(--yel)}
+body.aka .jk b.j2::before{background:var(--mid)}
+body.aka .jk b.jx::before{background:none;color:#c2283c}
+body.aka .jk small{color:var(--sub)}
+body.aka .awf button{background:#f7f1e3;border:2px solid #d5d6ef;color:#1c1f4a}
+body.aka .awf button.on{background:var(--go);color:var(--goink);border-color:var(--go)}
+body.aka .awh{color:var(--sub)}
+body.aka .awk{background:#fff8e1;color:#2b1c00;border:3px solid var(--yel)}
+body.aka .awk.p{background:#e3f6ff;color:#06243a;border-color:var(--mid)}
+body.aka .awk.sel{outline:4px solid #1c1f4a;outline-offset:2px}
+body.aka .awk.ok{background:var(--okbg);color:#0b8e5a;border-color:var(--grn)}
+body.aka .awk.ura{background:#d5d7f3;border-color:#7075b2}
+body.aka .awk.ura.p{border-style:dashed}
+body.aka .awk.ura::after{color:#1c1f4a}
+body.aka #awr{border:3px solid #1c1f4a;background:var(--okbg)}
+body.aka #awr.ng{background:var(--ngbg)}
+body.aka{background:var(--bg)}
+body.aka #hp{background:#e6e1d2;border-color:#1d2148}
+body.aka #hp i{background:linear-gradient(#ffb84a,#e8891c)}
+body.aka #bar{background:#e6e1d2}
+body.aka .jm{background:#dcecf8;border-color:#9aa0d0}
+body.aka .jl{fill:#a3a8d8;stroke:#fffdf7}
+body.aka .jl.h1{fill:#f08a00}
+body.aka .jl.h2{fill:#1e9be0}
+body.aka .jl.hx{fill:var(--red)}
+body.aka .jo{stroke:#7d84c0}
+body.aka .jr{stroke:#f08a00}
+body.aka .jk b::before{background:#f08a00}
+body.aka .jk b.j2::before{background:#1e9be0}
+body.aka .jk b.jx::before{background:none}
+body.aka #les{--p:#0b5fa8;--pb:#dcebfb;--o:#a8500c;--ob:#fde6d6}
+body.aka .op>i,body.aka .so>i{color:#fff}
+body.aka .s1{color:#fff!important}
+body.aka .awk.sel{outline-color:#1d2148}
+body.aka .awk.ok{color:#0f5a3c}
+body.aka .awk.ura{background:#dfe0f6;border-color:#8d93d6}
+body.aka .awk.ura::after{color:#34399a}
+/*明るい色ここまで*/
 </style>
 </head>
 <body>
@@ -280,6 +613,7 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
     <button id="torev"><span>ふりかえり<small>まちがえた問題、入試の日、記録の引っこし</small></span></button>
     <button id="toshop"></button>
     <button id="tokir"><span>冒険の記録<small>連続の日数、カレンダー、レベル、称号</small></span></button>
+    <button id="tokore"><span>コレクション<small>集めたアイテム、友だちに教える</small></span></button>
     <button id="tooya"><span>おうちの人へ<small>がんばりの様子、声のかけ方</small></span></button>
     <button id="toships"></button>
   </div>
@@ -287,6 +621,7 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
     <button id="rg"></button>
     <div id="nq" class="tl" role="group" aria-label="1回の問題数"></div>
     <div id="tyo" class="tl" role="group" aria-label="英語の答え方"></div>
+    <div id="iro" class="tl" role="group" aria-label="勉強の画面の色"></div>
     <button id="od" aria-pressed="false"></button>
     <button class="lk" id="hik">記録の引っこし・入試の日</button>
   </div>
@@ -314,6 +649,16 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
   <div class="in"><div id="stage"></div><div id="sa"></div><button class="lk" id="aqh">アイテムって、どんな効果があるの？</button><div class="tb2" id="kt"></div><div id="kn"></div><div class="gd" id="gd"></div>
   <div id="shq" style="margin-top:18px"></div>
   <p class="sub" style="margin-top:12px">素材は、正解で1こ。前にまちがえた問題に正解すると3こ。1日5問で、5つの素材が1こずつおまけ。コインは、正解で10枚、前にまちがえた問題なら20枚。同じ問題でもらえるのは、1日に1回だよ。休んでも、へらないよ。</p></div>
+</main>
+
+<main id="kore" hidden>
+  <div class="top"><div><button class="bk" data-go="home" aria-label="もどる">←</button><h2>コレクション</h2></div></div>
+  <div class="in" id="koc"></div>
+</main>
+
+<main id="tomo" hidden>
+  <div class="top"><div><button class="bk" data-go="kore" aria-label="もどる">←</button><h2>友だちに教える</h2></div></div>
+  <div class="in" id="tmc"></div>
 </main>
 
 <main id="kiroku" hidden>
@@ -367,6 +712,12 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
   <div class="in" id="tkc"></div>
 </main>
 
+<main id="awase" hidden>
+  <div class="top"><div><button class="bk" data-go="toku" aria-label="もどる">←</button><h2>特産物カード合わせ</h2></div></div>
+  <div class="in" id="awc"></div>
+  <div id="awr" hidden aria-live="polite"><div></div></div>
+</main>
+
 <main id="keisan" hidden>
   <div class="top"><div><button class="bk" id="kzb" aria-label="もどる">←</button><h2 id="kzt">計算の部屋</h2></div></div>
   <div class="in" id="kzc"></div>
@@ -392,6 +743,8 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
 <script src="q9.js"></script>
 <script src="q10.js"></script>
 <script src="q11.js"></script>
+<script src="nihon.js"></script>
+<script src="q12.js"></script>
 <script src="type.js"></script>
 <script src="narabe.js"></script>
 <script src="manabi4.js"></script>
@@ -404,6 +757,7 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
 <script src="bouken.js"></script>
 <script src="enomap.js"></script>
 <script src="tabi.js"></script>
+<script src="qr.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s), KEY = 'nyushi_v1', SKEY = 'nyushi_ship', ABC = 'アイウエ';
@@ -444,6 +798,9 @@ const act = ids => { if (teiki()) { const on = new Set(S.tu); return ids.filter(
   return ids.filter(i => { const q = Q[i], k = DATA[q.si].k; return q.p ? on.includes(q.p) : un[k] ? un[k].includes(UOF[i]) : q.g <= upto(q.si); }); }; // 範囲の中の問題だけ（印が0の問題は、単元でえらんでいなければ、いつも入る）
 // おでかけモード：計算がいる問題（tangen.js の KEI）を出さない。範囲や星の色は変えないで、出す問題をえらぶときだけ使う。この機械だけの設定
 let OD = false; try { OD = localStorage.getItem('nyushi_odekake') === '1'; } catch {}
+// 勉強の画面の色：明るい色にするか。この機械だけの設定で、遊んだ記録とは別にしまう。明るくなるのは AKA の画面だけ（地図やメニューは、暗い銀河のまま）。色は 絵の道具/明るい色をつくる.py で作る
+let IRO = false; try { IRO = localStorage.getItem('nyushi_iro') === '1'; } catch {}
+const AKA = new Set(['quiz', 'lv', 'res', 'rev', 'man', 'toku', 'awase', 'keisan', 'les']), setIRO = v => { IRO = v; try { localStorage.setItem('nyushi_iro', v ? '1' : '0'); } catch {} };
 // 1回の問題数（5・10・15・20）と、動画のボタンを出すか。どちらもこの機械だけの設定で、遊んだ記録とは別にしまう
 const NQS = [5, 10, 15, 20]; let NQ = 10, VID = true, TYP = true; try { const v = +localStorage.getItem('nyushi_kazu'); if (NQS.includes(v)) NQ = v; VID = localStorage.getItem('nyushi_douga') !== '0'; TYP = localStorage.getItem('nyushi_type') !== '0'; } catch {}
 const setNQ = v => { NQ = v; try { localStorage.setItem('nyushi_kazu', String(v)); } catch {} }, setVID = v => { VID = v; try { localStorage.setItem('nyushi_douga', v ? '1' : '0'); } catch {} }, setTYP = v => { TYP = v; try { localStorage.setItem('nyushi_type', v ? '1' : '0'); } catch {} };
@@ -502,7 +859,7 @@ function pick(ids, n) {
 const rest = (ids, out, n) => { const o = ids.filter(i => !out.includes(i)); return [...out, ...shuf(o).sort((a, b) => (rq(a)?.s ?? 0) - (rq(b)?.s ?? 0)).slice(0, n - out.length)]; };
 
 const BG = (el, k) => $(el).style.setProperty('--bgi', `url(e/b_${k}.webp)`);
-function go(id) { unsheet(); if (id === 'home' && !(S.pals.length && S.wear.hero)) id = 'pal'; if (id !== 'home' && id !== 'res' && id !== 'lv') NWB = ''; for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id; scrollTo(0, 0); if (id === 'home') home(); FOPEN.clear(); if (id === 'rev') rev(0); if (id === 'set') setting(1); if (id === 'man') manabi(); if (id === 'toku') { TKL = null; toku(); } if (id === 'keisan') keisan(); else { clearTimeout(KP?.tm); KP = null; } if (id === 'story') story(); if (id === 'ships') ships(); if (id === 'shop') shop(); if (id === 'pal') { PK = palOf(); HK = S.wear.hero || ''; BG('#pal', 'room'); palS(); } if (id === 'oya') oya(); if (id === 'kiroku') kiroku(); }
+function go(id) { unsheet(); if (id === 'home' && !(S.pals.length && S.wear.hero)) id = 'pal'; if (id !== 'home' && id !== 'res' && id !== 'lv') NWB = ''; for (const m of document.querySelectorAll('main')) m.hidden = m.id !== id; document.body.classList.toggle('aka', IRO && AKA.has(id)); scrollTo(0, 0); if (id === 'home') home(); FOPEN.clear(); if (id === 'rev') rev(0); if (id === 'set') setting(1); if (id === 'man') manabi(); if (id === 'toku') { TKL = null; toku(); } if (id === 'keisan') keisan(); else { clearTimeout(KP?.tm); KP = null; } if (id === 'story') story(); if (id === 'ships') ships(); if (id === 'shop') shop(); if (id === 'pal') { PK = palOf(); HK = S.wear.hero || ''; BG('#pal', 'room'); palS(); } if (id === 'oya') oya(); if (id === 'kiroku') kiroku(); if (id === 'kore') { KSEL = null; kore(); } if (id === 'tomo') { FMSG = ''; tomo(); } if (id === 'awase') awase(1); }
 
 // ---------- 星図（教科＝星座、単元＝星） ----------
 const POS = [[80, 70], [320, 70], [80, 246], [320, 246], [200, 354]];
@@ -531,7 +888,7 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
   const k = streak(), td = S.log[day()]?.[0] || 0;
   $('#fl').innerHTML = `<svg viewBox="-26 -32 52 62" aria-hidden="true">${flame(k.run)}</svg><b>${k.run}</b>日連続`; $('#fl').className = k.today ? '' : 'off';
   const sg = stageN(), oth = [1, 2, 3].some(n => n !== SHIP && hasR(n)); if (SG !== null && sg > SG) NWB = (SG ? '' : oth ? '特訓の部屋が ひらいたよ！' : '特訓の部屋と メニューが ひらいたよ！') + (SG || sg < 2 ? '' : '<br>') + (sg > 1 ? 'ボス戦が ひらいたよ！ メニューから行けるよ' : ''); SG = sg;
-  $('#nwb').hidden = !NWB; $('#nwb').innerHTML = NWB; $('#totoku').hidden = $('#toman').hidden = $('#torev').hidden = $('#toshop').hidden = $('#tokir').hidden = sg < 1; $('#toboss').hidden = sg < 2; $('#tooya').hidden = $('#toships').hidden = $('#tomenu').hidden = sg < 1 && !oth; $('.duo').classList.toggle('solo', sg < 1 && !oth);
+  $('#nwb').hidden = !NWB; $('#nwb').innerHTML = NWB; $('#totoku').hidden = $('#toman').hidden = $('#torev').hidden = $('#toshop').hidden = $('#tokir').hidden = $('#tokore').hidden = sg < 1; $('#toboss').hidden = sg < 2; $('#tooya').hidden = $('#toships').hidden = $('#tomenu').hidden = sg < 1 && !oth; $('.duo').classList.toggle('solo', sg < 1 && !oth);
   $('#cc').innerHTML = `${COIN} ${coins()}`; { const nw = sg < 1 ? '' : room() ? '仲間がふえるよ！' : goal()?.n === 0 ? '作れるよ！' : ''; $('#toshop').innerHTML = `<span>工房・自分の部屋${nw ? `<em>${nw}</em>` : ''}<small>装備づくり、着せかえ、相棒</small></span>`; $('#mdot').hidden = !nw; $('#tomenu').ariaLabel = nw ? `メニュー（工房で${nw}）` : 'メニュー'; } $('#toships').innerHTML = `<span>ロケットをかえる<small>いまは ロケット${SHIP}号。記録は人ごとに別だよ</small></span>`;
   const P = play(ALL), a = pick(P, NQ), d = a.filter(rq).length, dAll = P.filter(isDue).length;
   const more = k.today && P.length > 0; $('#today').className = more ? 'go more' : 'go';
@@ -552,10 +909,11 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
 function cfgS(P = play(ALL)) {
   $('#od').ariaPressed = String(OD); $('#od').innerHTML = `<span><b>おでかけモード</b><small>${OD ? `計算のいらない ${P.length}問から出すよ` : '計算のいらない問題だけにする'}</small></span><i aria-hidden="true"></i>`;
   $('#tyo').innerHTML = `<span>英語の答え方</span>${[[1, '打つ・並べる'], [0, '4択']].map(([v, n]) => `<button class="sb" data-y="${v}" aria-pressed="${!!v === TYP}">${n}</button>`).join('')}`;
+  $('#iro').innerHTML = `<span>勉強の画面の色</span>${[[0, '暗い'], [1, '明るい']].map(([v, n]) => `<button class="sb" data-ir="${v}" aria-pressed="${!!v === IRO}">${n}</button>`).join('')}`;
   $('#nq').innerHTML = `<span>1回の問題数</span>${NQS.map(v => `<button class="sb" data-n="${v}" aria-pressed="${v === NQ}">${v}問</button>`).join('')}`;
   $('#rg').innerHTML = `出題範囲<b>${hani()}</b>`;
 }
-const recfg = e => { const b = e.target.closest('button'), q = b.id ? '#' + b.id : b.dataset.n ? `#nq [data-n="${b.dataset.n}"]` : `#tyo [data-y="${b.dataset.y}"]`, y = scrollY; home(); scrollTo(0, y); if (!$('#sht').hidden) $(q)?.focus({ preventScroll: true }); };
+const recfg = e => { const b = e.target.closest('button'), q = b.id ? '#' + b.id : b.dataset.n ? `#nq [data-n="${b.dataset.n}"]` : b.dataset.ir ? `#iro [data-ir="${b.dataset.ir}"]` : `#tyo [data-y="${b.dataset.y}"]`, y = scrollY; home(); scrollTo(0, y); if (!$('#sht').hidden) $(q)?.focus({ preventScroll: true }); };
 // 下から出る「メニュー」「設定」。開いている間は、うしろの画面をおせなくする
 let SHB = null;
 function sheet(k) { SHB = document.activeElement; $('#smenu').hidden = k !== 'menu'; $('#scfg').hidden = k !== 'cfg'; $('#shh').textContent = k === 'menu' ? 'メニュー' : '設定'; if (k === 'cfg') cfgS(); $('#sht').hidden = false; for (const m of document.querySelectorAll('main')) m.inert = true; document.body.classList.add('lock'); $('.sheet').scrollTop = 0; $('#shh').focus({ preventScroll: true }); }
@@ -572,7 +930,7 @@ const OLDDAY = '2026-12-19', doneN = () => Math.max(Object.keys(S.r).length, Obj
 const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : isle(+g.dataset.i); };
 $('#od').onclick = e => { setOD(!OD); recfg(e); };
 $('#tyo').onclick = e => { const b = e.target.closest('[data-y]'); if (!b) return; setTYP(b.dataset.y === '1'); recfg(e); };
-$('#nq').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; setNQ(+b.dataset.n); recfg(e); };
+$('#iro').onclick = e => { const b = e.target.closest('[data-ir]'); if (!b) return; setIRO(b.dataset.ir === '1'); recfg(e); }; $('#nq').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; setNQ(+b.dataset.n); recfg(e); };
 $('#map').addEventListener('click', tap); $('#map').addEventListener('keydown', tap);
 
 // ---------- 星座（単元の一覧） ----------
@@ -651,6 +1009,7 @@ function answer(c) {
   $('#dk').hidden = true; const f = $('#fb'); f.className = ok ? '' : 'ng'; f.hidden = false; 
   f.querySelector('h3').innerHTML = ok ? `${!G.te ? '○ 正解！' : half(id) && !again ? `${HM} 半マル！ 手順は バッチリ` : '○ 手順は バッチリ！'}${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c === -1 ? (G.te ? '手順を見て覚えよう' : '答えを見て覚えよう') : '× ざんねん';
   f.querySelector('p').innerHTML = `${bm ? `<span class="bm">${bm}</span>` : ''}${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.te ? (ok ? '' : '<b>上の番号が、正しい順番だよ。</b><br>') + fmt(TEJUN[id].w) + (ok && half(id) ? '<br><b>おでかけモードをオフにして、計算でも正解したら、マルになるよ。</b>' : '') : G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>${c === -2 ? `<span style="opacity:.85">あなたの答え：${esc(G.tv)}</span><br>` : ''}`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : '') + (!RULE[id] || again ? '' : nk ? '<br><b>似た問題を、もう1問出すね。ルールをたしかめよう！</b>' : ok && S.r[id].s < 3 ? `<br><b>大事なルールなので、また出るよ。クリアまで、あと${3 - S.r[id].s}回。</b>` : ''));
+  if (TKQ[id] !== undefined && G.mode !== 'boss') f.querySelector('p').insertAdjacentHTML('beforeend', tkFig(TOKUSAN[TKQ[id]], !ok && c > 0 && NPREF[q.c[c]] ? q.c[c] : '')); // 特産物の問題は、日本地図で場所を見せる
   if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.te || !!G.ty || !!G.wo || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; hold();
   $('#nx').focus({ preventScroll: true });
 }
@@ -739,7 +1098,7 @@ function lesson(id) {
 }
 $('#toman').onclick = () => go('man');
 // ---------- 特訓の部屋（2026-12-18）：覚えるものだけを、くり返し練習する。記録はふだんと同じ（新しい置き場所は作らない）。出題範囲は気にせず、ぜんぶ出す
-const TOKU = [['ko-kotowaza', 'ことわざ・慣用句'], ['ko-yoji', '四字熟語'], ['ei-fukisoku', '不規則動詞', ['ei-fukisoku1', 'ei-fukisoku2']], ['ko-yomi', '漢字の読み'], ['ko-kaki', '漢字の書き'], ['ko-naritachi', '漢字の成り立ち']];
+const TOKU = [['g14', '特産物・工芸品'], ['ko-kotowaza', 'ことわざ・慣用句'], ['ko-yoji', '四字熟語'], ['ei-fukisoku', '不規則動詞', ['ei-fukisoku1', 'ei-fukisoku2']], ['ko-yomi', '漢字の読み'], ['ko-kaki', '漢字の書き'], ['ko-naritachi', '漢字の成り立ち']];
 const tkIds = t => [...new Set((t[2] || [t[0]]).flatMap(k => TAN.find(u => u.id === k)?.ids || []))].filter(i => Q[i]);
 let TKL = null; // 一覧を見ている部屋
 const tkAns = q => { const m = /「([^」]*□[^」]*)」/.exec(q.t), a = q.c[0]; return m && [...a].length <= 2 ? `${m[1].replace('□', a)}（${a}）` : a; }; // 四字熟語などの□は、うめた形で見せる
@@ -747,12 +1106,34 @@ function toku() {
   $('#tkt').textContent = TKL ? TKL[1] + 'の一覧' : '特訓の部屋';
   if (TKL) { const ids = tkIds(TKL); $('#tkc').innerHTML = `<p class="sub">問題と答えを、ならべて覚えよう。★＝クリア、！＝にがて</p>${MANABI.some(m => m.id === TKL[0]) ? `<button class="sb" data-m="${TKL[0]}" style="display:block;width:100%;margin:10px 0 4px">まとめの表を見る</button>` : ''}${ids.map(i => { const r = S.r[i], q = Q[i]; return `<div class="tkl"><i aria-label="${r ? r.s >= 3 ? 'クリア' : r.s === 0 ? 'にがて' : 'とちゅう' : 'まだ'}">${r ? r.s >= 3 ? '★' : r.s === 0 ? '！' : '・' : ''}</i><div><p>${fmt(q.t)}</p><p><b>${fmt(tkAns(q))}</b></p>${q.e ? `<p class="sub" style="font-size:15px">${fmt(q.e)}</p>` : ''}</div></div>`; }).join('')}<button class="go" data-tk="${TKL[0]}" style="margin-top:16px">この部屋の問題をはじめる（${NQ}問）</button>`; scrollTo(0, 0); return; }
   const T2 = [...TOKU].sort((a, b) => (a[0][0] === 'e') - (b[0][0] === 'e'));
-  $('#tkc').innerHTML = `<p class="sub">覚えるものを、ここでまとめて特訓しよう。</p><button class="go tkk" data-kz>計算の部屋<small>1回10問。少しずつ、楽に解けるようになるよ</small></button><div class="tkgr">` + T2.map((t, j) => { const ids = tkIds(t), n = ids.length, c = ids.filter(i => S.r[i]?.s >= 3).length, ng = ids.filter(i => S.r[i] && S.r[i].s === 0).length, w = T2.length % 2 && j === T2.length - 1;
-    return `<div class="tkd${w ? ' w2' : ''}"><button data-tk="${t[0]}">${t[1]}<small>${c === n ? 'ぜんぶクリア！' : `クリア ${c}／${n}`}${ng ? `${w ? '　' : '<br>'}にがて ${ng}問` : ''}</small></button><button data-tl="${t[0]}">一覧を見る</button></div>`; }).join('') + `</div><p class="sub" style="margin-top:12px">名前をおすと、${NQ}問が はじまるよ。にがての問題と、まだ やっていない問題から出るよ。</p>`;
+  $('#tkc').innerHTML = `<p class="sub">覚えるものを、ここでまとめて特訓しよう。</p><button class="go tkk" data-kz>計算の部屋<small>1回10問。少しずつ、楽に解けるようになるよ</small></button><div class="tkgr">` + T2.map((t, j) => { const ids = tkIds(t), n = ids.length, c = ids.filter(i => S.r[i]?.s >= 3).length, ng = ids.filter(i => S.r[i] && S.r[i].s === 0).length, tk = t[0] === 'g14', w = tk || (T2.length - T2.some(x => x[0] === 'g14')) % 2 && j === T2.length - 1; // 特産物は、いつも横いっぱい
+    return `<div class="tkd${w ? ' w2' : ''}"><button data-tk="${t[0]}">${t[1]}<small>${c === n ? 'ぜんぶクリア！' : `クリア ${c}／${n}`}${ng ? `${w ? '　' : '<br>'}にがて ${ng}問` : ''}</small></button><button data-tl="${t[0]}">一覧を見る</button>${tk ? '<button data-aw>カード合わせで遊ぶ（地図つき）</button>' : ''}</div>`; }).join('') + `</div><p class="sub" style="margin-top:12px">名前をおすと、${NQ}問が はじまるよ。にがての問題と、まだ やっていない問題から出るよ。</p>`;
 }
-$('#tkc').onclick = e => { if (e.target.closest('[data-kz]')) return go('keisan'); const b = e.target.closest('[data-tk],[data-tl]'); if (!b) return; const t = TOKU.find(x => x[0] === (b.dataset.tk || b.dataset.tl));
+// ---------- 特産物カード合わせ（特訓の部屋）。「もの」と「県」をペアにする。記録には、なにも書かない ----------
+let AWS = null; // { g なかま, ura うらがえし, L もののカード, R 県のカード（どちらも TOKUSAN の番号）, sel えらんだカード, ok そろった番号, miss まちがえた番号, fb 答えの画面 }
+function awase(nw) {
+  if (nw || !AWS) { // 6組えらぶ。県が同じもの、「ここも有名」でかぶるものは、いっしょに出さない
+    const g = AWS?.g || '', c = []; for (const i of shuf(TOKUSAN.map((x, i) => i).filter(i => !g || TOKUSAN[i].g === g))) { const x = TOKUSAN[i]; if (c.length < 6 && !c.some(j => { const y = TOKUSAN[j]; return y.p === x.p || y.a.includes(x.p) || x.a.includes(y.p); })) c.push(i); }
+    AWS = { g, ura: !!AWS?.ura, L: shuf(c), R: shuf(c), sel: null, ok: [], miss: [], fb: null }; }
+  const A = AWS, end = A.ok.length === A.L.length, n = A.L.length;
+  const card = (i, k) => { const done = A.ok.includes(i), sel = A.sel?.[0] === k && A.sel[1] === i, up = !A.ura || done || sel || A.fb && (k === 'i' ? A.fb.i : A.fb.j) === i;
+    return `<button class="awk ${k}${sel ? ' sel' : ''}${done ? ' ok' : ''}${up ? '' : ' ura'}" data-awk="${k}${i}"${done ? ' disabled' : ''}${sel ? ' aria-pressed="true"' : ''}${up ? '' : ` aria-label="${k === 'i' ? 'もの' : '県'}のカード（うら）"`}>${esc(k === 'i' ? TOKUSAN[i].n : TOKUSAN[i].p)}</button>`; };
+  $('#awc').innerHTML = `<div class="awf">${[['', 'ぜんぶ'], ['n', '農業・水産'], ['k', '工業'], ['d', '工芸品']].map(([g, t]) => `<button data-awg="${g}"${A.g === g ? ' class="on" aria-pressed="true"' : ''}>${t}</button>`).join('')}</div>` + (end
+    ? `<div class="win" id="awe"><h3 style="font-size:24px">ぜんぶ そろった！</h3><p>1回で合わせられたのは、<span style="white-space:nowrap">${n}組のうち <b style="font-size:22px">${n - A.miss.length}組</b>。</span>${A.miss.length ? '' : 'かんぺき！'}</p>${A.miss.length ? `<p class="sub" style="margin-top:10px">もう1回、たしかめよう</p>${A.miss.map(i => `<p style="margin:4px 0"><b>${esc(TOKUSAN[i].n)}</b> ― <b class="o">${TOKUSAN[i].p}</b></p>`).join('')}` : ''}<button class="go" data-awn>もう1回（べつのカード）</button><button class="sb" data-awq>4つから選ぶ問題に ちょうせん</button></div>`
+    : `<p class="sub">「もの」と「県」を1まいずつ えらんで、ペアにしよう。答えのあとに、地図で場所が出るよ。</p><div class="awh"><span>もの</span><span>県</span></div><div class="awg">${A.L.map((i, r) => card(i, 'i') + card(A.R[r], 'p')).join('')}</div><p style="margin-top:16px"><button class="sb" data-awu>${A.ura ? 'おもてにして遊ぶ' : 'うらがえしにして遊ぶ（むずかしい）'}</button></p>`);
+  const f = $('#awr'); f.hidden = !A.fb; if (!A.fb) return; const x = TOKUSAN[A.fb.i], ok = A.fb.ok; f.className = ok ? '' : 'ng';
+  f.firstElementChild.innerHTML = `<h3>${ok ? '○ 正解！' : '× ざんねん'}</h3><p>${ok ? `<b>${esc(x.n)}</b> ― <b>${x.p}</b>` : `<b>${esc(x.n)}</b> は、<b>${x.p}</b>だよ。`}${tkFig(x, ok ? '' : TOKUSAN[A.fb.j].p)}<span style="display:block;margin-top:10px">${esc([x.e, tkAlso(x)].filter(Boolean).join(' '))}</span></p><button class="go" id="awx">${ok && A.ok.length + 1 === n ? 'けっかを見る' : ok ? '次へ' : 'もう1回 えらぶ'}</button>`;
+}
+$('#awc').onclick = e => { const A = AWS; if (!A || A.fb) return; let b;
+  if ((b = e.target.closest('[data-awg]'))) { A.g = b.dataset.awg; return awase(1); } if (e.target.closest('[data-awu]')) { A.ura = !A.ura; return awase(1); } if (e.target.closest('[data-awn]')) { awase(1); return scrollTo(0, 0); }
+  if (e.target.closest('[data-awq]')) return tkGo(TOKU.find(t => t[0] === 'g14'));
+  if (!(b = e.target.closest('[data-awk]')) || b.disabled) return; const k = b.dataset.awk[0], i = +b.dataset.awk.slice(1);
+  if (!A.sel || A.sel[0] === k) { A.sel = A.sel?.[0] === k && A.sel[1] === i ? null : [k, i]; return awase(); } // 同じ列なら、えらび直し
+  const it = k === 'i' ? i : A.sel[1], pj = k === 'p' ? i : A.sel[1], ok = it === pj; A.sel = null; if (!ok && !A.miss.includes(it)) A.miss.push(it); A.fb = { i: it, j: pj, ok }; awase(); };
+$('#awr').onclick = e => { if (!e.target.closest('#awx') || !AWS?.fb) return; if (AWS.fb.ok) AWS.ok.push(AWS.fb.i); AWS.fb = null; awase(); if (AWS.ok.length === AWS.L.length) scrollTo(0, 0); };
+$('#tkc').onclick = e => { if (e.target.closest('[data-kz]')) return go('keisan'); if (e.target.closest('[data-aw]')) return go('awase'); const b = e.target.closest('[data-tk],[data-tl]'); if (!b) return; const t = TOKU.find(x => x[0] === (b.dataset.tk || b.dataset.tl));
   if (b.dataset.tl) { TKL = t; return toku(); } tkGo(t); };
-const tkGo = t => { IS = DATA.findIndex(s => s.k === t[0].slice(0, 2)); const ids = tkIds(t); start(shuf(rest(ids, shuf(ids.filter(i => S.r[i] && S.r[i].s === 0)).slice(0, NQ), NQ)), 'unit'); };
+const tkGo = t => { const ids = tkIds(t); IS = Q[ids[0]].si; start(shuf(rest(ids, shuf(ids.filter(i => S.r[i] && S.r[i].s === 0)).slice(0, NQ), NQ)), 'unit'); };
 $('#tkb').onclick = () => { if (TKL) { TKL = null; toku(); scrollTo(0, 0); } else go('home'); };
 $('#totoku').onclick = () => go('toku'); $('#lb').onclick = () => { const t = LB === 'toku' && TKL; go(LB); if (t) { TKL = t; toku(); } }; // 一覧から表を開いたときは、一覧にもどる
 document.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) lesson(b.dataset.m); });
@@ -968,7 +1349,7 @@ function clean(o) {
     earn: Number.isFinite(o.earn) ? n(o.earn) : Object.values(r).reduce((t, v) => t + Math.max(0, v.n - v.x) * 10, 0), // 前からの記録は、正解の数だけコインにする
     own: [...new Set(Array.isArray(o.own) ? o.own : [])].filter(x => IT[x]?.c).sort(), pals: [...new Set(Array.isArray(o.pals) ? o.pals : [])].filter(x => IT[x]?.t === 'pal').sort(), wear: Object.fromEntries(Object.keys(KIND).filter(k => IT[o.wear?.[k]]?.t === k).map(k => [k, o.wear[k]]).concat(Object.keys(GT).filter(k => GR[o.wear?.[k]]?.t === k).map(k => [k, o.wear[k]])).concat(o.wear?.look === 'chibi' ? [['look', 'chibi']] : []).concat(ttl(o.wear?.title) && o.got?.includes?.(o.wear.title) ? [['title', o.wear.title]] : [])), got: [...new Set(Array.isArray(o.got) ? o.got : [])].filter(x => ttl(x) || REW.some(r => 's' + r[0] === x)).sort(), rk: Math.min(RANK.length - 1, n(o.rk)), mt: n(o.mt),
     mat: Object.fromEntries(LAND.map(k => [k, o.mat ? n(o.mat[k]) : Object.keys(r).filter(i => DATA[Q[i].si].k === k).reduce((t, i) => t + Math.max(0, r[i].n - r[i].x), 0)])), // 前からの記録は、正解の数だけ素材にする
-    gear: Object.fromEntries(GEAR.filter(g => g.i < 5 && n(o.gear?.[g.id])).map(g => [g.id, Math.min(3, n(o.gear[g.id]))])), nk: Object.fromEntries(['p_dog', 'p_cat'].map(p => [p, [...new Set(Array.isArray(o.nk?.[p]) ? o.nk[p] : [])].filter(d => D.test(d)).sort().slice(0, 90)])),
+    gear: Object.fromEntries(GEAR.filter(g => g.i < 5 && n(o.gear?.[g.id])).map(g => [g.id, Math.min(3, n(o.gear[g.id]))])), nk: Object.fromEntries(['p_dog', 'p_cat'].map(p => [p, [...new Set(Array.isArray(o.nk?.[p]) ? o.nk[p] : [])].filter(d => D.test(d)).sort().slice(0, 90)])), fr: [...new Set(Array.isArray(o.fr) ? o.fr : [])].filter(d => D.test(d)).sort().slice(0, 3), // 友だちに教えて、ごほうびをもらった日（3回まで）
     hist: (Array.isArray(o.hist) ? o.hist : []).filter(h => h && h.t).map(h => ({ t: n(h.t), e: n(h.e), m: MODE[h.m] ? h.m : 'unit', n: n(h.n), a: n(h.a), k: n(h.k), f: h.f ? 1 : 0, s: n(h.s), u: Object.fromEntries(Object.entries(h.u || {}).filter(([k]) => lab(k)).map(([k, v]) => [k, [n(v?.[0]), n(v?.[1])]])) })).slice(-60) };
 }
 $('#vb').addEventListener('click', e => { const r = e.target.closest('[data-rt]'); if (r) { rev(+r.dataset.rt); return $(`#vb [data-rt="${RT}"]`).focus({ preventScroll: true }); } const b = e.target.closest('[data-x]'); if (b) { unit(...b.dataset.x.split('-')); } });
@@ -976,9 +1357,9 @@ $('#vb').addEventListener('click', e => { const r = e.target.closest('[data-rt]'
 // ---------- 冒険（ランク・コイン・お店・ロケット） ----------
 const MODE = { day: '今日の問題', isle: '星座の問題', unit: '単元の練習', boss: 'ボス戦' };
 const power = (s = S) => Object.values(s.r).reduce((t, r) => t + (r.s >= 3 ? 3 : r.s >= 1 ? 1 : 0), 0); // マスタリー
-const coins = (s = S) => Math.max(0, s.earn + (s.got.includes('s3') ? 100 : 0) + (s.got.includes('s25') ? 300 : 0) - s.own.reduce((t, i) => t + IT[i].c, 0));
+const coins = (s = S) => Math.max(0, s.earn + (s.got.includes('s3') ? 100 : 0) + (s.got.includes('s25') ? 300 : 0) + (s.fr?.length > 2 ? 300 : 0) - s.own.reduce((t, i) => t + IT[i].c, 0)); // fr＝友だちに教えたごほうび（3回目がコイン300枚）
 const nkN = (p = palOf(), s = S) => s.nk[p]?.length || 0; // なかよし度
-const has = (i, s = S) => i.t === 'hero' ? true : i.nk ? nkN(palOf(s), s) >= i.nk : i.t === 'pal' ? s.pals.includes(i.id) : i.r ? s.rk >= i.r : i.g ? s.got.includes(i.g) : s.own.includes(i.id);
+const has = (i, s = S) => i.t === 'hero' ? true : i.fr ? s.fr?.length >= i.fr : i.nk ? nkN(palOf(s), s) >= i.nk : i.t === 'pal' ? s.pals.includes(i.id) : i.r ? s.rk >= i.r : i.g ? s.got.includes(i.g) : s.own.includes(i.id);
 // 相棒：えらべる数は、はじめの1ぴき＋もらったごほうびの数
 const palD = REW.filter(r => r[3] === 'pal').map(r => r[0]), room = (s = S) => Math.max(0, Math.min(ITEMS.filter(i => i.t === 'pal').length, 1 + palD.filter(d => s.got.includes('s' + d)).length) - s.pals.length);
 const palOf = (s = S) => s.pals.includes(s.wear.pal) ? s.wear.pal : s.pals[0] || '';
@@ -996,12 +1377,13 @@ const level = x => Math.floor((1 + Math.sqrt(1 + x / 12.5)) / 2), lvAt = l => 50
 const okN = (s = S) => Object.values(s.log).reduce((t, L) => t + L[1], 0), won = (s = S) => Object.values(s.r).filter(r => r.x > 0 && r.s >= 1).length;
 
 // 連続の日数は、毎日の記録（log）から数える。休んだ日は、守護の結晶（7日ごとに1つ、2つまで）が足りれば守られる
+// 友だちに教えてもらった結晶（bd＝もらった日）は、その日から使える。2つまでの決まりとは別に持てる
 const dno = d => { const [y, m, a] = d.split('-'); return Date.UTC(y, m - 1, a) / 864e5; };
 function streak(s = S) {
-  const t = dno(day()), on = Object.keys(s.log).filter(d => s.log[d][0] >= DAYQ).map(dno).filter(d => d <= t).sort((a, b) => a - b), mark = {}; let run = 0, cry = 0, best = 0, prev = null;
-  const gap = to => { const g = prev === null ? 0 : to - prev - 1; if (g < 1) return; if (run && g <= cry) { cry -= g; for (let k = 1; k <= g; k++) mark[prev + k] = 'g'; } else run = 0; };
-  for (const d of on) { gap(d); run++; if (run % 7 === 0) cry = Math.min(2, cry + 1); best = Math.max(best, run); mark[d] = run; prev = d; }
-  gap(t); return { run, best, cry, total: on.length, mark, today: prev === t };
+  const t = dno(day()), on = Object.keys(s.log).filter(d => s.log[d][0] >= DAYQ).map(dno).filter(d => d <= t).sort((a, b) => a - b), mark = {}; let run = 0, cry = 0, best = 0, prev = null, bd = s.fr?.[0] ? dno(s.fr[0]) : null;
+  const gap = to => { const g = prev === null ? 0 : to - prev - 1; if (g < 1) return; if (bd !== null && bd <= prev + 1) { cry++; bd = null; } if (run && g <= cry) { cry -= g; for (let k = 1; k <= g; k++) mark[prev + k] = 'g'; } else run = 0; };
+  for (const d of on) { gap(d); run++; if (run % 7 === 0 && cry < 2) cry++; best = Math.max(best, run); mark[d] = run; prev = d; }
+  gap(t); if (bd !== null && bd <= t) cry++; return { run, best, cry, total: on.length, mark, today: prev === t };
 }
 const examN = s => { if (!s.exam) return null; const e = dno(s.exam); return Object.keys(s.log).filter(d => s.log[d][0] >= DAYQ && dno(d) >= e - 30 && dno(d) < e).length; }; // 入試の前の30日のうち、やった日
 // ランクと実績。一度もらったものは、なくならない
@@ -1058,7 +1440,7 @@ function board(n) { SHIP = n; S = SHIPS[n]; G = null; OY = n; SG = null; NWB = '
 
 let SK = 'gear', TRY = null, MADE = 0;
 const TAB = { gear: '工房', hero: '主人公', pal: '相棒', chibi: 'ちび服', ship: 'ロケット' }, SV = n => '★'.repeat(n) + '☆'.repeat(3 - n);
-const ON = { hero: '✓ いま', muf: '✓ まいている', ink: '✓ つけている', sca: '✓ まいている', hod: '✓ かぶっている', cha: '✓ つけている', pal: '✓ いっしょ', body: '✓ 着ているよ', item: '✓ 持っているよ', ship: '✓ 今の色' }, how = x => x.nk ? `なかよし度 ${x.nk}日でもらえる` : x.r ? `ランク「${RANK[x.r][0]}」でもらえる` : x.g === 'ex' ? '入試の前の30日のうち20日でもらえる' : `${x.g.slice(1)}日連続でもらえる`;
+const ON = { hero: '✓ いま', muf: '✓ まいている', ink: '✓ つけている', sca: '✓ まいている', hod: '✓ かぶっている', cha: '✓ つけている', pal: '✓ いっしょ', body: '✓ 着ているよ', item: '✓ 持っているよ', ship: '✓ 今の色' }, how = x => x.fr ? '友だちに教えるともらえる' : x.nk ? `なかよし度 ${x.nk}日でもらえる` : x.r ? `ランク「${RANK[x.r][0]}」でもらえる` : x.g === 'ex' ? '入試の前の30日のうち20日でもらえる' : `${x.g.slice(1)}日連続でもらえる`;
 const DO = { hero: ['この子で旅をする'], muf: ['まく', 'もとの色にもどす'], ink: ['つける', 'もとの光にもどす'], sca: ['まく', 'もとの色にもどす'], hod: ['かぶる', 'もとの色にもどす'], cha: ['つける', 'はずす'], body: ['着る', 'ぬぐ'], item: ['持つ', 'しまう'], ship: ['この色にする', 'もとの色にもどす'] };
 const need3 = (g, l, m) => `<span class="nd">${recipe(g, l).map(([k, c]) => `<span class="${m[k] < c ? 'no' : ''}">${matI(k)} ${m[k]}/${c}</span>`).join('')}</span>`;
 // たなの小さな絵
@@ -1078,7 +1460,7 @@ function shop() {
   if (g) { w[g.t] = g.id; w.lv[g.id] ||= 1; if (g.t !== 'sw') w.pal = g.t === 'ta' ? 'p_dog' : 'p_cat'; } else if (i) w[i.t] = i.id;
   if (SK === 'chibi') w.look = 'chibi'; else if (g?.t === 'sw' || i && ['hero', 'muf', 'ink'].includes(i.t)) delete w.look;
   $('#cn').innerHTML = `${COIN} ${c}`; BG('#stage', SK === 'ship' ? 'home' : 'room');
-  $('#shq').innerHTML = fold('sq', 'アイテムって、どんな効果があるの？', '装備・着せかえ・素材・コイン・守護の結晶', `<p class="sub" style="margin:0 0 4px">強くなるのは、問題を解いたぶん。アイテムは、がんばったしるしだよ。</p><ul class="aq"><li><b>剣・たて・ランタン</b>見た目が変わるよ。強くすると（★がふえると）、光が強くなって、かっこよくなる。バトルの強さは変わらないよ。</li><li><b>着せかえ・色・ロケット</b>これも、見た目が変わるよ。好きなものをえらんでね。</li><li><b>素材</b>装備を作ったり、強くしたりする材料。国語は竹の紙、数学は歯車、英語は貝がら、理科は水晶、社会は古いコイン。</li><li><b>コイン</b>着せかえ・色・ロケットと交換できるよ。</li><li><b>守護の結晶</b>休んだ日を1日ぶん、自動で守ってくれる。連続の日数が切れないよ。7日つづけるごとに1こ、2こまで。「冒険の記録」で見られるよ。</li><li><b>バトルでとどく光</b>レベルが上がると、数字が大きくなるよ。レベルは、問題を解くほど上がる。3回つづけて正解すると1.5倍。ボス戦のひっさつわざは2倍で、正解2回ぶんきくよ。影を星にもどすのに必要なのは、正解の数だよ。</li><li><b>なかよし度</b>相棒といっしょに5問やった日の合計。休んでも、へらないよ。3日で相棒の装備が作れる。7日になると、バトルで3回つづけて正解したとき、相棒がいっしょに技を出す。14日で星のかざり、30日で相棒だけの特別な装備。</li></ul>`);
+  $('#shq').innerHTML = fold('sq', 'アイテムって、どんな効果があるの？', '装備・着せかえ・素材・コイン・守護の結晶', `<p class="sub" style="margin:0 0 4px">強くなるのは、問題を解いたぶん。アイテムは、がんばったしるしだよ。</p><ul class="aq"><li><b>剣・たて・ランタン</b>見た目が変わるよ。強くすると（★がふえると）、光が強くなって、かっこよくなる。バトルの強さは変わらないよ。</li><li><b>着せかえ・色・ロケット</b>これも、見た目が変わるよ。好きなものをえらんでね。</li><li><b>素材</b>装備を作ったり、強くしたりする材料。国語は竹の紙、数学は歯車、英語は貝がら、理科は水晶、社会は古いコイン。</li><li><b>コイン</b>着せかえ・色・ロケットと交換できるよ。</li><li><b>コレクション</b>集めたアイテムを、ケースにならべて見られるよ。影は、まだ持っていないもの。おすと、手に入れ方が分かるよ。メニューの「コレクション」から。</li><li><b>守護の結晶</b>休んだ日を1日ぶん、自動で守ってくれる。連続の日数が切れないよ。7日つづけるごとに1こ、2こまで。「冒険の記録」で見られるよ。</li><li><b>バトルでとどく光</b>レベルが上がると、数字が大きくなるよ。レベルは、問題を解くほど上がる。3回つづけて正解すると1.5倍。ボス戦のひっさつわざは2倍で、正解2回ぶんきくよ。影を星にもどすのに必要なのは、正解の数だよ。</li><li><b>なかよし度</b>相棒といっしょに5問やった日の合計。休んでも、へらないよ。3日で相棒の装備が作れる。7日になると、バトルで3回つづけて正解したとき、相棒がいっしょに技を出す。14日で星のかざり、30日で相棒だけの特別な装備。</li></ul>`);
   $('#stage').innerHTML = `<svg viewBox="-110 -96 220 173" aria-hidden="true">${SK === 'ship' ? `<g transform="translate(-14 14) scale(1.100)">${ship(hull({ wear: w }), w)}</g>${palS1(w, 'i', 82, 70, 62)}` : `${MADE ? `<g class="ry" opacity=".6">${[...Array(12)].map((_, k) => `<path d="M0 0L-9-190H9Z" fill="url(#ryg)" transform="rotate(${k * 30})"/>`).join('')}</g>` : ''}<g class="${MADE ? 'pop' : ''}">${palS1(w, MADE ? 'w' : 'i', w.pal === 'p_cat' ? -48 : -56, 72, 92)}${heroS(w, MADE ? 'w' : 'i', 38, 73, MADE ? 138 : 150)}</g>${i?.t === 'ink' ? `<g fill="none" stroke-linecap="round">${slash(w, 1, 40, -10)}</g>` : ''}`}</svg>`;
   // 上の説明とボタン
   let s = '', B = [];
@@ -1087,12 +1469,13 @@ function shop() {
     if (can) B.push([l ? '強くする' : '作る', 'mk', no.length]); if (l) B.push([on ? 'はずす' : '持つ', 'eq', 0]); if (l && no.length) B.reverse(); }
   else if (i) { const ok = has(i), n = i.t === 'sca' || i.t === 'hod' || i.t === 'muf' ? `${KIND[i.t].replace('の色', '')}（${i.n}）` : i.n;
     if (i.t === 'pal') { s = `<span>${i.n}<small class="sub" style="display:block">${ok ? `なかよし度 ${nkN(i.id)}日・${pl === i.id ? 'いま、いっしょに旅をしているよ' : 'いつでも、いっしょに行けるよ'}` : room() ? '仲間にできるよ' : `${palNext() || palD[0]}日連続で、仲間にできるよ`}</small></span>`; if (ok ? pl !== i.id : room()) B.push([ok ? 'この子と行く' : '仲間にする', 'by', 0]); }
-    else if (!ok && !i.c) s = `<span>${n}<small class="sub" style="display:block">${how(i)}よ${i.nk ? `（いま${nkN()}日）` : ''}</small></span>`;
+    else if (!ok && !i.c) { s = `<span>${n}<small class="sub" style="display:block">${how(i)}よ${i.nk ? `（いま${nkN()}日）` : ''}</small></span>`; if (i.fr) B.push(['友だちに教える', 'tf', 0]); }
     else { s = `<span>${i.t === 'hero' ? '' : n}${ok ? '' : `<small class="sub" style="display:block">${c >= i.c ? 'コインと交換できるよ' : `あと ${i.c - c}枚でもらえるよ`}</small>`}</span>`; const b = ok ? DO[i.t][worn(i) ? 1 : 0] : `${i.c}枚で交換`; if (b) B.push([b, 'by', !ok && c < i.c]); } }
   else s = `<span class="sub">${{ gear: 'ほしい装備をおすと、ためしに持てるよ。', hero: '主人公や色をおすと、ためしに見られるよ。', pal: room() ? '新しい相棒を、仲間にできるよ。好きな子をおしてね。' : '色やかざりをおすと、ためしに見られるよ。', chibi: 'ほしいものをおすと、ためしに着られるよ。', ship: 'ほしい色をおすと、ためしに見られるよ。' }[SK]}</span>`;
   $('#sa').innerHTML = s + B.map(([t, id, no]) => `<button class="go" id="${id}"${no ? ' disabled' : ''}>${t}</button>`).join(''); MADE = 0;
   const done = () => { S.mt = Date.now(); save(); shop(); $('#stage').scrollIntoView({ block: 'nearest' }); };
   if ($('#mk')) $('#mk').onclick = () => { const l = lvOf(g.id) + 1; if (miss(g, l, mats()).length) return; S.gear[g.id] = l; S.wear[g.t] = g.id; if (g.t === 'sw') delete S.wear.look; MADE = 1; done(); };
+  if ($('#tf')) $('#tf').onclick = () => go('tomo');
   if ($('#eq')) $('#eq').onclick = () => { if (S.wear[g.t] === g.id) { delete S.wear[g.t]; TRY = null; } else { S.wear[g.t] = g.id; if (g.t === 'sw') delete S.wear.look; } done(); };
   if ($('#by')) $('#by').onclick = () => { const ok = has(i); if (i.t === 'pal') { if (!ok) { if (!room()) return; S.pals = [...S.pals, i.id].sort(); } S.wear.pal = i.id; } else if (!ok) { if (coins() < i.c) return; S.own = [...S.own, i.id].sort(); S.wear[i.t] = i.id; } else if (worn(i)) { if (i.t === 'hero') return; delete S.wear[i.t]; TRY = null; } else S.wear[i.t] = i.id;
     if ((i.t === 'body' || i.t === 'item') && S.wear[i.t]) S.wear.look = 'chibi'; if (['hero', 'muf', 'ink'].includes(i.t) && S.wear[i.t]) delete S.wear.look; done(); };
@@ -1111,6 +1494,55 @@ $('#kn').onclick = e => { const b = e.target.closest('[data-lk]'); if (!b) retur
 $('#kt').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { SK = b.dataset.k; TRY = null; shop(); } };
 $('#gd').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { TRY = b.dataset.i; shop(); $(`[data-i="${TRY}"]`).focus({ preventScroll: true }); $('#stage').scrollIntoView({ block: 'nearest' }); } };
 $('#toshop').onclick = $('#cc').onclick = () => { TRY = null; SK = room() ? 'pal' : 'gear'; go('shop'); }; $('#toships').onclick = () => go('ships');
+// ---------- コレクション・友だちに教える ----------
+// 友だちに教えたごほうび：S.fr＝もらった日。1日に1回、3回まで（1回目＝守護の結晶、2回目＝限定のマフラー、3回目＝コイン300枚）。本当に送ったかは、確かめない
+const TOMOT = `高校入試の5教科を、毎日少しずつ復習できるゲーム「入試の星めぐり」だよ。無料で、登録もいらないよ。\n${QRU}`;
+let KSEL = null, FMSG = '';
+const frT = () => { const cn = COIN.replace(/<\/?svg[^>]*>/g, ''); return [['f1', '守護の結晶', ['-26 -30 52 58', CRY]], ['m_aurora', '限定のマフラー（オーロラ）', thumb(IT.m_aurora)], ['f3', 'コイン300枚', ['-27 -22 54 46', `<g transform="translate(-11 6)">${cn}</g><g transform="translate(11 6)">${cn}</g><g transform="translate(0 -7)">${cn}</g>`]]]; };
+const inkT = x => ['-70 -62 140 112', `<g fill="none" stroke-linecap="round"><path d="M-50 32Q-44-46 50-36" stroke="${INK[x.id][0]}" stroke-width="17"/><path d="M-50 32Q-44-46 50-36" stroke="${INK[x.id][1]}" stroke-width="6"/></g><path d="${STAR(11)}" transform="translate(50 -36)" fill="${INK[x.id][1]}"/>`];
+// たなの中身。ok＝持っている、how＝手に入れ方、k＝工房のどのページか（fr＝友だちに教える）、tr＝工房で ためしに見られる
+function koreItems() {
+  const m = mats(), c = coins(), pl = palOf();
+  const gi = g => { const k = g.t === 'ta' ? 'p_dog' : 'p_cat', in0 = g.t === 'sw' || S.pals.includes(k), f = g.t === 'sw' ? 99 : nkN(k);
+    return { id: g.id, n: g.n, v: gthumb(g), ok: lvOf(g.id) > 0, k: 'gear', tr: in0, how: !in0 ? `${IT[k].n}が仲間になると、${g.i > 4 ? 'もらえるよ（なかよし度30日）' : '作れるよ'}` : g.i > 4 ? `なかよし度30日でもらえるよ（いま${f}日）` : f < 3 ? `なかよし度3日で作れるよ（いま${f}日）` : `工房で、素材から作れるよ${need3(g, 1, m)}` }; };
+  const ii = x => { const pk = x.t === 'sca' ? 'p_dog' : x.t === 'hod' ? 'p_cat' : '', aw = pk && pl !== pk;
+    return { id: x.id, n: ['muf', 'sca', 'hod'].includes(x.t) ? `${KIND[x.t].replace('の色', '')}（${x.n}）` : x.n, v: x.t === 'ink' ? inkT(x) : thumb(x), ok: has(x), k: { muf: 'hero', ink: 'hero', body: 'chibi', item: 'chibi', ship: 'ship' }[x.t] || 'pal', tr: !aw,
+      how: x.fr ? '' : x.t === 'pal' ? `${palNext() || palD[0]}日連続で、仲間になるよ` : aw ? `${IT[pk].n}と旅をしているときに、コイン${x.c}枚と交換できるよ` : x.c ? `コイン${x.c}枚と交換できるよ（いま${c}枚）` : how(x) + 'よ' + (x.nk ? `（いま${nkN()}日）` : '') }; };
+  const T = t => ITEMS.filter(x => t.includes(x.t) && !x.fr).map(ii), fr = frT().map(([id, n, v], i) => ({ id, n, v, ok: S.fr.length > i, k: 'fr', how: `友だちに教えると もらえるよ（${i + 1}回目）` }));
+  return [['装備', GEAR.map(gi)], ['色・かざり', T(['muf', 'ink', 'sca', 'hod', 'cha'])], ['なかま', T(['pal'])], ['宇宙服', T(['body'])], ['持ちもの', T(['item'])], ['ロケット', T(['ship'])], ['友だちに教えると もらえる', fr]];
+}
+function kore() {
+  const sh = koreItems(), all = sh.flatMap(s => s[1]), n = all.filter(x => x.ok).length, x = all.find(x => x.id === KSEL), f = S.fr.length;
+  const bt = !x ? '' : x.k === 'fr' ? (x.ok ? (x.id === 'm_aurora' ? '工房で まく' : '') : '友だちに教える') : x.ok ? '工房で見る' : '工房へ行く';
+  $('#koc').innerHTML = `<div class="cph"><span><b>${n}</b>／${all.length} あつめた</span>${bar(n, all.length)}</div>
+${f < 3 ? `<button class="kfb" id="kft"><svg viewBox="-18 -26 36 50" aria-hidden="true">${CRY}</svg><span>友だちに教えて、ごほうびをもらおう<small>${f}／3 もらった</small></span></button>` : ''}
+<div class="case"><div class="cin">${sh.map(([t, a]) => `<h3><span>${t}</span><small>${a.filter(x => x.ok).length}／${a.length}</small></h3><div class="shf">${a.map(x => `<button data-c="${x.id}" class="${x.ok ? '' : 'kge'}${KSEL === x.id ? ' sel' : ''}" aria-label="${x.n}${x.ok ? '' : '（まだ持っていない）'}" aria-pressed="${KSEL === x.id}"><svg viewBox="${x.v[0]}" aria-hidden="true">${x.v[1]}</svg></button>`).join('')}</div>`).join('')}</div></div>
+<div id="kinf" role="status">${x ? `<svg class="${x.ok ? '' : 'kge'}" viewBox="${x.v[0]}" aria-hidden="true">${x.v[1]}</svg><span><b>${x.n}</b>${x.ok ? '<small class="ok">✓ 持っているよ</small>' : `<small>${x.how}</small>`}</span>${bt ? `<button class="go" id="kbt">${bt}</button>` : ''}` : '<span class="sub" style="font-weight:700">気になるものを、おしてみてね。影は、まだ持っていないもの。おすと、手に入れ方が分かるよ。</span>'}</div>`;
+  if ($('#kbt')) $('#kbt').onclick = () => { if (x.k === 'fr' && !x.ok) return go('tomo'); TRY = x.k === 'fr' ? 'm_aurora' : x.tr ? x.id : null; SK = x.k === 'fr' ? 'hero' : x.k; go('shop'); };
+}
+$('#koc').onclick = e => { if (e.target.closest('#kft')) return go('tomo'); const b = e.target.closest('[data-c]'); if (b) { KSEL = b.dataset.c; const y = scrollY; kore(); scrollTo(0, y); $(`#koc [data-c="${KSEL}"]`).focus({ preventScroll: true }); } };
+$('#tokore').onclick = () => go('kore');
+const qrS = () => { const n = QRD.length + 8; return `<svg id="qrb" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="ゲームのQRコード"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path fill="#12143f" d="${QRD.map((r, y) => [...r].map((v, x) => v === '1' ? `M${x + 4} ${y + 4}h1v1h-1z` : '').join('')).join('')}"/></svg>`; };
+function tomo() {
+  const n = S.fr.length, td = S.fr.at(-1) === day();
+  $('#tmc').innerHTML = `<p style="font-weight:700">「入試の星めぐり」を、友だちに教えてね。リンクを送るか、QRコードを見せるだけでOK。お礼に、ごほうびをあげるよ。</p>
+<div class="frs">${frT().map(([, nm, v], i) => `<div><svg class="${i < n ? '' : 'kge'}" viewBox="${v[0]}" aria-hidden="true">${v[1]}</svg><span><b>${i + 1}回目</b><small>${nm}</small></span><em>${i < n ? '✓ もらった' : ''}</em></div>`).join('')}</div>
+<p class="sub">${n > 2 ? 'ごほうびは、ぜんぶ もらったよ。教えてくれて、ありがとう！' : td ? '今日のぶんは、もう もらったよ。つぎは あした、べつの友だちに教えてね。' : 'ごほうびは、1日に1回、3回まで。'}</p>
+<p id="tmm" role="status">${FMSG}</p>${FMSG && n === 2 ? '<button class="go" id="tmw">工房で まいてみる</button>' : ''}
+<div class="row" style="margin-top:14px"><a class="ln" id="tml" href="https://line.me/R/share?text=${encodeURIComponent(TOMOT)}" target="_blank" rel="noopener">LINEで送る</a>${SHR ? '<button class="sb" id="tms">ほかの方法で送る</button>' : ''}<button class="sb" id="tmp">リンクをコピー</button><button class="sb" id="tmq">QRコードを見せる</button></div>
+<div id="tmx"></div>`;
+}
+function frGet() { // 教えてくれたお礼
+  FMSG = ''; if (S.fr.length > 2 || S.fr.at(-1) === day()) return; S.fr = [...S.fr, day()]; save();
+  FMSG = ['ありがとう！ 守護の結晶を、1こ もらったよ。休んだ日を、1日ぶん守ってくれるよ。', 'ありがとう！ 限定のマフラー（オーロラ）を、もらったよ。', 'ありがとう！ コインを、300枚 もらったよ。'][S.fr.length - 1];
+}
+$('#tmc').onclick = async e => { const b = e.target.closest('#tml,#tms,#tmp,#tmq,#tmw'); if (!b) return; let x = '';
+  if (b.id === 'tmw') { TRY = 'm_aurora'; SK = 'hero'; return go('shop'); }
+  if (b.id === 'tms') { try { await navigator.share({ text: TOMOT }); } catch (r) { if (r?.name !== 'AbortError') $('#tmx').innerHTML = '<p class="sub">ここでは開けないみたい。「リンクをコピー」を、ためしてね。</p>'; return; } } // 送るのをやめたときは、数えない
+  if (b.id === 'tmp') { try { await navigator.clipboard.writeText(TOMOT); x = '<p class="sub" role="status">コピーしたよ。LINEやメッセージに、はりつけて送ってね。</p>'; } catch { x = `<textarea readonly style="height:130px" aria-label="送る文">${esc(TOMOT)}</textarea><p class="sub">上の文字を長押しして、コピーしてね。</p>`; } }
+  if (b.id === 'tmq') x = qrS() + '<p class="sub" style="text-align:center">友だちのスマホのカメラで、読みとってもらってね。</p>';
+  frGet(); tomo(); $('#tmx').innerHTML = x; if (b.id !== 'tml') (FMSG ? $('#tmm') : $('#tmx')).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+};
 $('#fl').onclick = $('#tokir').onclick = () => { CM = 0; go('kiroku'); };
 
 // ---------- 冒険の記録（ストリーク・マスタリー・エクスペリエンス・称号） ----------
@@ -1124,7 +1556,7 @@ function calen(k) {
 function kiroku() {
   const k = streak(), x = exp(), lv = level(x), n = stage(k.run), need = DAYQ - (S.log[day()]?.[0] || 0), ex = examN(S), en = S.exam ? dno(S.exam) - dno(day()) : null, nr = nextR(k);
   $('#kc').innerHTML = `<div class="nowb" style="text-align:center"><svg viewBox="-34 -36 68 72" width="130" height="138" aria-hidden="true">${flame(k.run)}</svg><p class="big">${k.run}<small>日連続</small></p><b>${n < 0 ? 'まだ火がついていないよ' : FIRE[n][1]}</b><p class="sub">${k.today ? '今日のぶんは達成！ また明日。' : `今日あと${need}問で、${k.run + 1}日連続になるよ。`}</p>${stats(k)}</div>
-<p style="display:flex;align-items:center;gap:10px;margin-top:12px"><svg viewBox="-18 -26 36 50" style="flex:none;width:40px;height:56px" aria-hidden="true">${CRY}</svg><span><b>守護の結晶 ${k.cry}こ</b><br><span class="sub">休んだ日を1日ぶん、自動で守ってくれるよ。7日つづけるごとに1こ、2こまで。</span></span></p>
+<p style="display:flex;align-items:center;gap:10px;margin-top:12px"><svg viewBox="-18 -26 36 50" style="flex:none;width:40px;height:56px" aria-hidden="true">${CRY}</svg><span><b>守護の結晶 ${k.cry}こ</b><br><span class="sub">休んだ日を1日ぶん、自動で守ってくれるよ。7日つづけるごとに1こ、2こまで。${S.fr.length ? '友だちに教えてもらった1こは、それとは別だよ。' : '友だちに教えると、もう1こ もらえるよ。'}</span></span></p>
 <section><h3>カレンダー</h3>${calen(k)}</section>
 <h3 class="mrh">もっと見る</h3>${fold('k1', '炎の進化', n < 0 ? 'まだ火がついていないよ' : `いまは「${FIRE[n][1]}」${FIRE[n + 1] ? `。つぎは ${FIRE[n + 1][0]}日連続から` : ''}`, `<div class="fz">${FIRE.map((f, i) => `<span class="${k.best >= f[0] ? '' : 'no'}">${ico(flame(f[0]), '-34 -36 68 72')}<b>${f[1]}</b><small>${f[0]}日から</small></span>`).join('')}</div>`)}
 ${fold('k2', 'つづけるごほうび', nr ? `あと${nr[0] - k.run}日で「${nr[1]}」` : 'ぜんぶ もらったよ！', `<p class="sub">1日${DAYQ}問で、1日ぶん。一度もらったものは、休んでもなくならないよ。</p>
@@ -1228,7 +1660,7 @@ function merge(a, b) {
   for (const d in b.log) { const x = a.log[d], y = b.log[d]; a.log[d] = !x || y[0] > x[0] ? y : y[0] === x[0] ? [x[0], Math.min(x[1], y[1]), Math.max(x[2], y[2])] : x; }
   const key = v => v[2] || v[0] + '/' + v[1]; a.boss = [...new Map([...a.boss, ...b.boss].map(v => [key(v), v])).values()].sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || (x[2] || 0) - (y[2] || 0) || x[1] - y[1]).slice(-30);
   const hs = new Map(a.hist.map(h => [h.t, h])); for (const h of b.hist) { const o = hs.get(h.t); if (!o || h.a > o.a || (h.a === o.a && (h.f > o.f || (h.f === o.f && (h.e > o.e || (h.e === o.e && (h.s > o.s || (h.s === o.s && big(h, o) > 0)))))))) hs.set(h.t, h); } a.hist = [...hs.values()].sort((x, y) => x.t - y.t).slice(-60);
-  a.own = [...new Set([...a.own, ...b.own])].sort(); a.pals = [...new Set([...a.pals, ...b.pals])].sort(); a.got = [...new Set([...a.got, ...b.got])].sort(); a.rk = Math.max(a.rk, b.rk); a.earn = Math.max(a.earn, b.earn);
+  a.own = [...new Set([...a.own, ...b.own])].sort(); a.pals = [...new Set([...a.pals, ...b.pals])].sort(); a.got = [...new Set([...a.got, ...b.got])].sort(); a.rk = Math.max(a.rk, b.rk); a.earn = Math.max(a.earn, b.earn); a.fr = [...new Set([...a.fr, ...b.fr])].sort().slice(0, 3);
   for (const k of LAND) a.mat[k] = Math.max(a.mat[k], b.mat[k]); for (const i in b.gear) a.gear[i] = Math.max(a.gear[i] || 0, b.gear[i]); for (const p in a.nk) a.nk[p] = [...new Set([...a.nk[p], ...b.nk[p]])].sort().slice(0, 90);
   if (b.mt > a.mt || (b.mt === a.mt && big(set(b), set(a)) > 0)) { a.exam = b.exam; a.range = b.range; a.md = b.md; a.tu = b.tu; a.td = b.td; a.wear = { ...b.wear }; a.mt = b.mt; }
 }
