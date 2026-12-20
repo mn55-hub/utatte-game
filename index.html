@@ -64,7 +64,7 @@ h2{font-size:24px;line-height:1.3}h3{font-size:18px}
 /* 単元 */
 .un{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-top:10px;border-radius:16px;background:var(--card);border:2px solid var(--line);min-height:64px}
 .un .st{width:36px;height:36px;border-radius:11px;font-size:20px;margin:0;flex:none}
-.un span{flex:1}.un b{display:block;line-height:1.35}
+.un span{flex:1}.mrg{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px}.mrg em{font-style:normal;font-weight:800;font-size:16px;color:var(--yel);white-space:nowrap}.un b{display:block;line-height:1.35}
 .dots{display:flex;gap:3px;flex:none!important}.dots i{width:5px;height:24px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .dots i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h);background:var(--clr)}.dots i.x{background:var(--red)}.dots i.h::after{background:var(--go);opacity:.75}.hm{color:var(--go);font-weight:700;white-space:nowrap}.hm svg,#fb h3 .hs,.hmi{width:1.05em;height:1.05em;vertical-align:-.16em}.op.tj>i{background:transparent;border:2px dashed #8d93d6}.op.tj.on{border-color:var(--go)}.op.tj.on>i{background:var(--go);color:var(--goink);border:0}.op.tj.ok>i{background:var(--grn);border:0}.op.tj small{display:block;font-size:14px;font-weight:700;color:var(--sub)}#tq,.op.tj>span{word-break:auto-phrase}#les .tb th{white-space:nowrap}#les .tb th small{white-space:normal}#tq{font-size:17px;line-height:1.5;margin:0 0 12px;color:var(--go);font-weight:700}#tg:disabled{background:#3d4285;color:#dfe2ff;box-shadow:none;cursor:default}#tg{margin:4px 0 12px}
 .un .pb{flex:none;width:92px;height:18px;border-radius:8px;border:2px solid var(--line);background:var(--bg);display:flex;overflow:hidden}.pb i{height:100%}
@@ -157,7 +157,9 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.duo button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;background:#12153f;border:2px solid #6a70b8;border-radius:9px;font-weight:800;font-size:17px;line-height:1.3;padding:6px}.duo svg{width:22px;height:22px}#mdot{width:11px;height:11px;border-radius:50%;background:var(--go)}
 #note{margin-top:12px;color:var(--sub);font-size:15px}#note b{color:var(--ink)}#dq{display:flex;align-items:center;justify-content:center;gap:9px;min-height:30px;margin:0 0 8px;font-weight:800;font-size:19px;line-height:1.3;color:var(--go)}#dq:empty{display:none}#today .ds{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:3px}#today .ds i{width:13px;height:13px;border-radius:50%;border:2px solid var(--goink);opacity:.5}#today .ds i.on{background:var(--goink);opacity:1}#today .ds i:last-of-type{margin-right:5px}#note:empty{display:none}#dq svg{width:26px;height:30px;flex:none}#today.more{background:#12153f;color:var(--ink);border:3px solid #6a70b8;box-shadow:none;min-height:54px;font-size:18px}#nwb{margin-top:12px;padding:9px 12px;border-radius:9px;background:var(--go);color:var(--goink);font-weight:800;text-align:center;line-height:1.4}#nxg>*{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:12px;padding:5px 10px;text-align:left;line-height:1.35;font-weight:800;font-size:15px;border:2px dashed #6a70b8;border-radius:9px}#nxg span{flex:1;word-break:keep-all;overflow-wrap:anywhere}#nxg small{flex:none;font-size:12px;font-weight:700;background:#34399a;border-radius:6px;padding:2px 7px}#nxg button::after{content:"";border-left:8px solid var(--go);border-block:5px solid transparent}.duo.solo{grid-template-columns:1fr}
 .tkgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tkd{display:flex;flex-direction:column;background:#0b0e33f0;border:3px solid #f3f4ff;border-radius:10px;overflow:hidden}.tkd button{display:block;width:100%;text-align:left;padding:10px 12px 8px;font-weight:800;font-size:17px;line-height:1.35}.tkd button:first-child{flex:1;display:flex;flex-direction:column;gap:9px;padding-bottom:12px}.tks{display:block;margin-top:auto;background:var(--go);color:var(--goink);border-radius:9px;padding:8px 6px;text-align:center;font-size:17px;font-weight:800;box-shadow:0 3px 0 #b8923a}.tkd small{display:block;font-size:14px;font-weight:700;color:var(--sub)}.tkd button+button{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #34388a;min-height:44px;font-size:14px;font-weight:700;color:#b9beea;background:none}.tkd button+button::after{content:'›';font-size:20px}.tkd button[data-aw]{color:var(--go)}.tkd.w2{grid-column:1/-1}.go.tkk{text-align:left;font-size:23px}
-.ori summary{display:flex;align-items:center;gap:10px;list-style:none;line-height:1.45}.ori summary::-webkit-details-marker{display:none}.ori summary>span{flex:1;min-width:0}.ori summary::after{content:"▼";color:var(--go);font-size:13px;flex:none}.ori[open]>summary::after{content:"▲"}.ori summary small{display:block;font-size:14px;color:var(--sub);font-weight:700}.ori[open]{padding-bottom:12px}.ori>.ans{border-top:0;padding:0}.ori>section{margin-top:14px}.ori>summary+section{margin-top:0}.ori .ori{margin:0 0 10px}.wq .qt{display:block;font-weight:700}.wq:not([open]) .qt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ori summary{display:flex;align-items:center;gap:10px;list-style:none;line-height:1.45}.ori summary::-webkit-details-marker{display:none}.ori summary>span{flex:1;min-width:0}.ori summary::after{content:"▼";color:var(--go);font-size:13px;flex:none}.ori[open]>summary::after{content:"▲"}.ori summary small{display:block;font-size:14px;color:var(--sub);font-weight:700}.ori[open]{padding-bottom:12px}.ori>.ans{border-top:0;padding:0}.ori>section{margin-top:14px}.ori>summary+section{margin-top:0}.ori .ori{margin:0 0 10px}.wq{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;margin-top:10px}.wq .qt{font-weight:700;line-height:1.45}.wq>small{display:block;font-size:14px;color:var(--sub);font-weight:700;margin-bottom:8px}.wq>.ans{border-top:0;padding:0}
+.wsc{--wp:16px;position:relative;display:flex;align-items:flex-start;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;transition:height .2s;margin:0 calc(-1*var(--wp));padding:0 0 6px var(--wp);scrollbar-width:none}.wsc::-webkit-scrollbar{display:none}.wsc::after{content:"";flex:0 0 calc(var(--wp) - 10px)}.wsc>.wq{flex:0 0 89%;min-width:0;scroll-snap-align:center;margin:0}.ori .wsc{--wp:14px}
+.wnv{display:flex;justify-content:center;align-items:center;gap:18px;margin:8px 0 10px;font-weight:800;font-size:18px}.wnv span{min-width:64px;text-align:center}.wnv button{width:46px;height:46px;padding:0 0 4px;border-radius:50%;border:2px solid #6a70b8;background:#12153f;font-size:26px;font-weight:800;line-height:1}.wnv button:disabled{opacity:.3}
 .gl{display:flex;flex-wrap:wrap;justify-content:space-around;gap:4px 14px;margin:14px 0 0;font-weight:800;font-size:17px}.gl span{white-space:nowrap}.gl2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin-top:6px;font-weight:800;font-size:15px;color:var(--sub)}.gl2 span{white-space:nowrap}.gl2 small{font-size:13px}.gl3{text-align:center;margin-top:8px}.nxr{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;font-weight:800}.nxr span{flex:1}.nxr .sb{flex:none;width:auto;margin:0;padding:8px 14px}.wqs{margin-top:20px}.yk{margin-top:18px;padding:9px 12px;border:2px dashed #6a70b8;border-radius:9px;font-weight:800;text-align:center;line-height:1.45}.yk small{display:block;font-size:13px;color:var(--sub);font-weight:700}.mrh{margin:26px 0 2px}#aqh{margin:-4px 0 6px auto;font-size:15px}#shq{scroll-margin-top:10px}.aq{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.55}.aq li{margin-top:10px}.aq b{display:block;color:var(--go)}#odn{display:block;width:100%;margin-top:12px;padding:8px 14px;border:2px solid var(--go);border-radius:9px;background:#12153f;font-weight:800;text-align:left;line-height:1.35}#odn small{display:block;font-size:14px;color:var(--sub)}
 #sht{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:#080a25b8}.sheet{width:100%;max-width:560px;max-height:94%;overflow:auto;background:#0b0e33;border:3px solid #f3f4ff;border-bottom:0;border-radius:16px 16px 0 0;padding:12px 14px calc(18px + env(safe-area-inset-bottom))}.sheet>header{display:flex;align-items:center;margin-bottom:8px}.sheet>header h2{flex:1;outline:0}
 .mn{display:grid;gap:8px}.mn button{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:7px 12px;text-align:left;line-height:1.3;background:#12153f;border:2px solid #6a70b8;border-radius:9px;font-weight:800}.mn button>span{flex:1}.mn button::after{content:"";border-left:9px solid var(--go);border-block:6px solid transparent}.mn small{display:block;font-size:14px;font-weight:700;color:var(--sub)}.mn em{font-style:normal;font-size:13px;background:var(--go);color:var(--goink);border-radius:7px;padding:1px 7px;margin-left:6px;white-space:nowrap}.mn button:active,.duo button:active{background:#34399a}
@@ -263,6 +265,7 @@ body.lock{overflow:hidden}#home>#obar{grid-column:1/-1}@media(min-width:900px){#
 .frs{display:grid;gap:8px;margin:14px 0 8px}.frs div{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:9px;background:var(--card)}.frs svg{width:56px;height:56px}.frs b{display:block}.frs small{display:block;font-size:15px;color:var(--sub);font-weight:700}.frs em{font-style:normal;font-weight:800;font-size:14px;color:#8ff0d0}
 .kfb,#kinf,#tmc{word-break:auto-phrase}#tmm{margin:10px 0 0;font-weight:800;font-size:18px;color:var(--clr)}#tmm:empty{display:none}#tmc .go{margin-top:10px}#tmx{margin-top:12px}#tmx textarea{width:100%}#qrb{display:block;width:min(72vw,270px);margin:0 auto 8px;border-radius:12px}
 .jw{display:flex;gap:12px;align-items:center;margin-top:10px}.jm{flex:none;width:min(46%,190px);height:auto;background:#0d1440;border:2px solid #34388a;border-radius:10px}.jm *{vector-effect:non-scaling-stroke}.jl{fill:#4a52ad;stroke:#0d1440;stroke-width:1;stroke-linejoin:round}.jl.h1{fill:var(--yel)}.jl.h2{fill:var(--mid)}.jl.hx{fill:var(--red)}.jo{fill:none;stroke:#6a70b8;stroke-width:1.5}
+.tkp{display:block;width:100%;max-width:420px;height:auto;margin:10px 0 4px}.tkp text{font-family:inherit;font-weight:700}.tkp svg *{vector-effect:non-scaling-stroke}.tpb{fill:#0d1440}.tpf{fill:none;stroke:#34388a;stroke-width:2}.tpa{fill:#12153f;stroke:#6a70b8}.tpn{fill:#0d1440;opacity:.85}.tkp .tp1{font-weight:800;font-size:16px;fill:var(--yel)}.tkp .tp2{font-weight:700;fill:#f3f4ff}.tpl{stroke:#fff;stroke-width:2.5;stroke-linecap:round}.tpd{fill:#fff;stroke:#0d1440;stroke-width:2}.jk.jkr{flex-direction:row;flex-wrap:wrap;gap:4px 14px;font-size:15px;margin:4px 0 8px}
 .jr{fill:none;stroke:var(--yel);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:jr 1.4s ease-out infinite}@keyframes jr{from{transform:scale(.6);opacity:1}to{transform:scale(1.25);opacity:.15}}@media (prefers-reduced-motion:reduce){.jr{animation:none}}
 .jxx{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}.jk{display:flex;flex-direction:column;gap:7px;font-size:17px;text-align:left}.jk b{display:flex;align-items:center;gap:4px 7px;flex-wrap:wrap;line-height:1.25}.jk b::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--yel)}.jk b.j2::before{background:var(--mid)}.jk b.jx::before{content:"×";background:none;color:var(--red);width:13px;height:auto;font-size:19px;line-height:1;text-align:center}.jk small{font-size:13px;font-weight:700;color:var(--sub)}
 .awf{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}.awf button{min-height:44px;padding:6px 14px;border-radius:22px;font-weight:800;font-size:16px;background:#191d55;border:2px solid #34388a;color:#d5d8ff}.awf button.on{background:var(--go);color:var(--goink);border-color:var(--go)}
@@ -287,6 +290,7 @@ body.aka #quiz::before{background:linear-gradient(#f8f3e8c7,#f8f3e8db),var(--bgi
 body.aka .top{background:var(--sea);border-bottom:2px solid #d5d6ef}
 body.aka .bk{background:#d3d5ee}
 body.aka .un{background:var(--card);border:2px solid var(--line)}
+body.aka .mrg em{color:var(--amb)}
 body.aka .dots i{background:var(--line)}
 body.aka .dots i::after{background:var(--clr)}
 body.aka .dots i.x{background:var(--red)}
@@ -420,6 +424,10 @@ body.aka .tkd button[data-aw]{color:var(--amb)}
 body.aka .ori summary::after{color:var(--amb)}
 body.aka .ori summary small{color:var(--sub)}
 body.aka .ori>.ans{border-top:0}
+body.aka .wq{border:2px solid var(--line);background:var(--card)}
+body.aka .wq>small{color:var(--sub)}
+body.aka .wq>.ans{border-top:0}
+body.aka .wnv button{border:2px solid #7075b2;background:#f8f2e6}
 body.aka .gl2{color:var(--sub)}
 body.aka .yk{border:2px dashed #7075b2}
 body.aka .yk small{color:var(--sub)}
@@ -542,6 +550,14 @@ body.aka .jl.h1{fill:var(--yel)}
 body.aka .jl.h2{fill:var(--mid)}
 body.aka .jl.hx{fill:var(--red)}
 body.aka .jo{fill:none;stroke:#7075b2}
+body.aka .tpb{fill:#f8f2e6}
+body.aka .tpf{fill:none;stroke:#d5d6ef}
+body.aka .tpa{fill:#f8f2e6;stroke:#7075b2}
+body.aka .tpn{fill:#f8f2e6}
+body.aka .tkp .tp1{fill:var(--yel)}
+body.aka .tkp .tp2{fill:#1c1f4a}
+body.aka .tpl{stroke:#1c1f4a}
+body.aka .tpd{fill:#1c1f4a;stroke:#f8f2e6}
 body.aka .jr{fill:none;stroke:var(--amb)}
 body.aka .jxx{stroke:#1c1f4a;fill:none}
 body.aka .jk b::before{background:var(--yel)}
@@ -574,6 +590,14 @@ body.aka .jr{stroke:#f08a00}
 body.aka .jk b::before{background:#f08a00}
 body.aka .jk b.j2::before{background:#1e9be0}
 body.aka .jk b.jx::before{background:none}
+body.aka .tpb{fill:#dcecf8}
+body.aka .tpf{stroke:#9aa0d0}
+body.aka .tpa{fill:#fffdf7;stroke:#9aa0d0}
+body.aka .tpn{fill:#fffdf7}
+body.aka .tkp .tp1{fill:#a8500c}
+body.aka .tkp .tp2{fill:#1d2148}
+body.aka .tpl{stroke:#1d2148}
+body.aka .tpd{fill:#1d2148;stroke:#fffdf7}
 body.aka #les{--p:#0b5fa8;--pb:#dcebfb;--o:#a8500c;--ob:#fde6d6}
 body.aka .op>i,body.aka .so>i{color:#fff}
 body.aka .s1{color:#fff!important}
@@ -747,6 +771,7 @@ body.aka .awk.ura::after{color:#34399a}
 <script src="q11.js"></script>
 <script src="nihon.js"></script>
 <script src="q12.js"></script>
+<script src="tkart.js"></script>
 <script src="type.js"></script>
 <script src="narabe.js"></script>
 <script src="manabi4.js"></script>
@@ -1011,7 +1036,7 @@ function answer(c) {
   $('#dk').hidden = true; const f = $('#fb'); f.className = ok ? '' : 'ng'; f.hidden = false; 
   f.querySelector('h3').innerHTML = ok ? `${!G.te ? '○ 正解！' : half(id) && !again ? `${HM} 半マル！ 手順は バッチリ` : '○ 手順は バッチリ！'}${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c === -1 ? (G.te ? '手順を見て覚えよう' : '答えを見て覚えよう') : '× ざんねん';
   f.querySelector('p').innerHTML = `${bm ? `<span class="bm">${bm}</span>` : ''}${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.te ? (ok ? '' : '<b>上の番号が、正しい順番だよ。</b><br>') + fmt(TEJUN[id].w) + (ok && half(id) ? '<br><b>おでかけモードをオフにして、計算でも正解したら、マルになるよ。</b>' : '') : G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>${c === -2 ? `<span style="opacity:.85">あなたの答え：${esc(G.tv)}</span><br>` : ''}`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : '') + (!RULE[id] || again ? '' : nk ? '<br><b>似た問題を、もう1問出すね。ルールをたしかめよう！</b>' : ok && S.r[id].s < 3 ? `<br><b>大事なルールなので、また出るよ。クリアまで、あと${3 - S.r[id].s}回。</b>` : ''));
-  if (TKQ[id] !== undefined && G.mode !== 'boss') f.querySelector('p').insertAdjacentHTML('beforeend', tkFig(TOKUSAN[TKQ[id]], !ok && c > 0 && NPREF[q.c[c]] ? q.c[c] : '')); // 特産物の問題は、日本地図で場所を見せる
+  if (TKQ[id] !== undefined && G.mode !== 'boss') f.querySelector('p').insertAdjacentHTML('beforeend', tkPic(TOKUSAN[TKQ[id]], !ok && c > 0 && NPREF[q.c[c]] ? q.c[c] : '')); // 特産物の問題は、地図と絵で場所を見せる
   if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.te || !!G.ty || !!G.wo || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; hold();
   $('#nx').focus({ preventScroll: true });
 }
@@ -1083,7 +1108,7 @@ const WIFI = '<p class="sub" style="margin-top:6px">動画は通信をたくさ�
 const uta = m => { const u = UTA[m.id]; if (!u) return ''; if (!VID) return u.p ? `<div class="win ut"><h3>プリント</h3>${PRT(u)}</div>` : '';
   if (Array.isArray(u.v)) return `<div class="win ut"><h3>動画で見る</h3><p>YouTube の「${esc(u.by)}」の授業動画だよ。<br>見おわったら、ここにもどって、問題で確かめよう。</p>${WIFI}${u.v.map(([n, v, t]) => yt(v, esc(n), `約${t}分・YouTube が開くよ`)).join('')}${u.l ? `<a class="sb" href="https://www.youtube.com/playlist?list=${u.l}" target="_blank" rel="noopener">この分野の動画をもっと見る</a>` : ''}</div>`;
   return `<div class="win ut"><h3>${u.by ? '動画で見る' : '歌で覚える'}</h3><p>${u.by ? `「${esc(u.n)}」（${esc(u.by)} さんの動画）` : `「${esc(u.n)}」を聞いて、プリントに書いて、さいごにゲームで確かめよう。`}</p>${WIFI}<a class="go" href="https://www.youtube.com/watch?v=${u.v}" target="_blank" rel="noopener">▶ ${u.by ? '動画を見る' : '歌を聞く'}<small>YouTube が開くよ</small></a>${PRT(u)}</div>`; };
-const mrow = (m, s) => `<button class="un" data-m="${m.id}"><i class="st s2" aria-hidden="true">本</i><span><b>${m.n}</b><small class="sub">${s}</small></span></button>`;
+const mrow = (m, s, g) => `<button class="un" data-m="${m.id}">${g ? '' : '<i class="st s2" aria-hidden="true">本</i>'}<span><b>${m.n}</b><small class="sub${g ? ' mrg' : ''}">${s}${g ? `<em>${g} ›</em>` : ''}</small></span></button>`; // g＝右はしに出す「説明を読む」などの字（けっかの画面の「ここを復習しよう」で使う。このときは「本」のマークなし）
 function manabi() { $('#mb').innerHTML = `<p class="sub">説明を読んだり、動画を見たりしてから、問題で確かめよう。</p>` + (teiki() && act(ALL).length ? `<section><h3>テスト範囲のページ</h3>${MANABI.filter(m => act(m.ids).length).map(m => mrow(m, `${DATA.find(s => s.k === m.k).n}・問題${act(m.ids).length}問・${NM[st(m.ids)]}`)).join('') || '<p class="sub">えらんだ単元の学習ページは、まだないよ。問題で練習しよう。</p>'}</section>` : '') + DATA.map(s => { const a = MANABI.filter(m => m.k === s.k); return a.length ? `<section><h3>${s.n}</h3>${[1, 2, 3].map(y => { const b = a.filter(m => m.y === y); return b.length ? `<details><summary>中${y}（${b.length}ページ）</summary>${b.map(m => mrow(m, `${UTA[m.id] ? UTA[m.id].by ? '動画つき・' : '歌とプリントつき・' : ''}問題${m.ids.length}問・${NM[st(m.ids)]}`)).join('')}</details>` : ''; }).join('')}</section>` : ''; }).join(''); }
 let LB = 'man';
 function lesson(id) {
@@ -1124,7 +1149,7 @@ function awase(nw) {
     ? `<div class="win" id="awe"><h3 style="font-size:24px">ぜんぶ そろった！</h3><p>1回で合わせられたのは、<span style="white-space:nowrap">${n}組のうち <b style="font-size:22px">${n - A.miss.length}組</b>。</span>${A.miss.length ? '' : 'かんぺき！'}</p>${A.miss.length ? `<p class="sub" style="margin-top:10px">もう1回、たしかめよう</p>${A.miss.map(i => `<p style="margin:4px 0"><b>${esc(TOKUSAN[i].n)}</b> ― <b class="o">${TOKUSAN[i].p}</b></p>`).join('')}` : ''}<button class="go" data-awn>もう1回（べつのカード）</button><button class="sb" data-awq>4つから選ぶ問題に ちょうせん</button></div>`
     : `<p class="sub">「もの」と「県」を1まいずつ えらんで、ペアにしよう。答えのあとに、地図で場所が出るよ。</p><div class="awh"><span>もの</span><span>県</span></div><div class="awg">${A.L.map((i, r) => card(i, 'i') + card(A.R[r], 'p')).join('')}</div><p style="margin-top:16px"><button class="sb" data-awu>${A.ura ? 'おもてにして遊ぶ' : 'うらがえしにして遊ぶ（むずかしい）'}</button></p>`);
   const f = $('#awr'); f.hidden = !A.fb; if (!A.fb) return; const x = TOKUSAN[A.fb.i], ok = A.fb.ok; f.className = ok ? '' : 'ng';
-  f.firstElementChild.innerHTML = `<h3>${ok ? '○ 正解！' : '× ざんねん'}</h3><p>${ok ? `<b>${esc(x.n)}</b> ― <b>${x.p}</b>` : `<b>${esc(x.n)}</b> は、<b>${x.p}</b>だよ。`}${tkFig(x, ok ? '' : TOKUSAN[A.fb.j].p)}<span style="display:block;margin-top:10px">${esc([x.e, tkAlso(x)].filter(Boolean).join(' '))}</span></p><button class="go" id="awx">${ok && A.ok.length + 1 === n ? 'けっかを見る' : ok ? '次へ' : 'もう1回 えらぶ'}</button>`;
+  f.firstElementChild.innerHTML = `<h3>${ok ? '○ 正解！' : '× ざんねん'}</h3><p>${ok ? `<b>${esc(x.n)}</b> ― <b>${x.p}</b>` : `<b>${esc(x.n)}</b> は、<b>${x.p}</b>だよ。`}${tkPic(x, ok ? '' : TOKUSAN[A.fb.j].p)}<span style="display:block;margin-top:10px">${esc([x.e, tkAlso(x)].filter(Boolean).join(' '))}</span></p><button class="go" id="awx">${ok && A.ok.length + 1 === n ? 'けっかを見る' : ok ? '次へ' : 'もう1回 えらぶ'}</button>`;
 }
 $('#awc').onclick = e => { const A = AWS; if (!A || A.fb) return; let b;
   if ((b = e.target.closest('[data-awg]'))) { A.g = b.dataset.awg; return awase(1); } if (e.target.closest('[data-awu]')) { A.ura = !A.ura; return awase(1); } if (e.target.closest('[data-awn]')) { awase(1); return scrollTo(0, 0); }
@@ -1218,16 +1243,24 @@ document.addEventListener('visibilitychange', () => { if (!KP || KP.end) return;
 const kWeek = n => { const t = Date.now() - 7 * 864e5, out = []; for (const k in KD[n]) { const a = KD[n][k].filter(e => e[0] > t); if (!a.length || !LVK(k)) continue; const g = a.filter(e => e[1] >= 8 && e[2]), up = g.length > 1 && g.at(-1)[2] <= g[0][2] * .9; out.push({ k, n: a.length, ok: a.at(-1)[1], t: a.at(-1)[0], up: up ? [g[0][2], g.at(-1)[2]] : null }); } return out.sort((x, y) => y.t - x.t); };
 
 // ---------- 結果 ----------
-const card = (id, mine, tj, bare) => { const q = Q[id], hd = bare ? '' : `<p class="sub">${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</p><p>${fmt(q.t)}</p>`; if (tj) return `<div class="ans">${hd}${TEJUN[id].s.map((s, i) => `<p class="a">${i + 1}．${fmt(s)}</p>`).join('')}<p>${fmt(TEJUN[id].w)}</p>${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; return `<div class="ans">${hd}${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p><p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
-// おりたたみ。wq＝まちがえた問題（おすと答えと説明）、fold＝画面を書き直しても、開いたままにする
+const card = (id, mine, tj, bare) => { const q = Q[id], hd = bare ? '' : `<p class="sub">${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</p><p>${fmt(q.t)}</p>`; if (tj) return `<div class="ans">${hd}${TEJUN[id].s.map((s, i) => `<p class="a">${i + 1}．${fmt(s)}</p>`).join('')}<p>${fmt(TEJUN[id].w)}</p>${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; return `<div class="ans">${hd}${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p>${TKQ[id] !== undefined ? tkPic(TOKUSAN[TKQ[id]], NPREF[mine] ? mine : '') : ''}<p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
+// wq＝まちがえた問題のカード（答えと説明つき）、wsw＝カードを よこにスワイプする形に並べる、fold＝おりたたみ（画面を書き直しても、開いたままにする）
 const FOPEN = new Set();
-const wq = (id, mine, tj, op) => { const q = Q[id]; return `<details class="ori wq"${op ? ' open' : ''}><summary><span><span class="qt">${fmt(q.t)}</span><small>${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</small></span></summary>${card(id, mine, tj, 1)}</details>`; };
+const wq = (id, mine, tj) => { const q = Q[id]; return `<div class="wq"><p class="qt">${fmt(q.t)}</p><small>${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</small>${card(id, mine, tj, 1)}</div>`; };
+// 2問からは、上に「1／3」と左右のボタンを出す。指で よこに動かしても、ボタンをおしても、つぎの問題へ
+const wsw = a => a.length < 2 ? a.join('') : `<div class="wnv"><button data-wv="-1" aria-label="前の問題" disabled>‹</button><span>1／${a.length}</span><button data-wv="1" aria-label="次の問題">›</button></div><div class="wsc" tabindex="0" role="group" aria-label="まちがえた問題。よこに動かせるよ">${a.join('')}</div>`;
+const wsi = c => { const m = c.getBoundingClientRect(), x = m.left + m.width / 2; let b = 0, bd = 1e9; [...c.children].forEach((d, i) => { const r = d.getBoundingClientRect(), v = Math.abs(r.left + r.width / 2 - x); if (v < bd) { bd = v; b = i; } }); return b; };
+document.addEventListener('scroll', e => { const c = e.target; if (!c.classList || !c.classList.contains('wsc')) return; const i = wsi(c), n = c.children.length, [a, t, b] = c.previousElementSibling.children; t.textContent = `${i + 1}／${n}`; a.disabled = !i; b.disabled = i === n - 1; wfit(c); }, true);
+// カードの高さは問題ごとにちがうので、いま見ているカードの高さに合わせる（合わせないと、短いカードの下が大きくあく）
+const wfit = c => { if (c.offsetParent) c.style.height = c.children[wsi(c)].offsetHeight + 6 + 'px'; }, wfa = () => document.querySelectorAll('.wsc').forEach(wfit);
+document.addEventListener('click', () => setTimeout(wfa, 0), true); document.addEventListener('toggle', () => setTimeout(wfa, 0), true); addEventListener('resize', wfa);
+document.addEventListener('click', e => { const b = e.target.closest('[data-wv]'); if (!b) return; const c = b.parentElement.nextElementSibling, d = c.children[wsi(c) + +b.dataset.wv]; if (d) c.scrollTo({ left: d.offsetLeft - (c.clientWidth - d.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
 const fold = (k, t, sm, body) => `<details class="ori" data-f="${k}"${FOPEN.has(k) ? ' open' : ''}><summary><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></summary>${body}</details>`;
 document.addEventListener('toggle', e => { const k = e.target.dataset?.f; if (k) e.target.open ? FOPEN.add(k) : FOPEN.delete(k); }, true);
 document.addEventListener('click', e => { const b = e.target.closest('[data-rs]'); if (b) { b.hidden = true; b.nextElementSibling.hidden = false; b.nextElementSibling.querySelector('a,button')?.focus({ preventScroll: true }); } });
 // 2問以上まちがえた項目は、結果のいちばん上で学習ページにさそう
 const guide = ng => { const c = MANABI.map(m => [m, ng.filter(x => m.ids.includes(x[0])).length]).filter(x => x[1] > (x[0].id === 'su-rule' ? 0 : 1)).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  return c.length ? `<section><h3>ここを復習しよう</h3>${c.map(([m, n]) => mrow(m, `${n}問まちがえたよ。${m.body ? '説明' : VID ? '動画' : 'プリント'}を見てみよう`)).join('')}</section>` : ''; };
+  return c.length ? `<section><h3>ここを復習しよう</h3>${c.map(([m, n]) => mrow(m, `${n}問まちがえたよ`, m.body ? '説明を読む' : VID ? '動画を見る' : 'プリントを見る')).join('')}</section>` : ''; };
 const fin = (ks, win, rest) => `<div class="fld fin" style="--bgi:url(e/b_${ks.length === 1 ? ks[0] : 'home'}.webp)">${finale(look(), ks, win, rest)}</div>`;
 function finish() {
   clearInterval(tick); const g = G, late = g.late || [], ok = g.log.filter(x => x[1]).length, n = g.log.length, ng = g.log.filter(x => !x[1]); note(g, 1); G = null; S.cur = null;
@@ -1241,7 +1274,7 @@ function finish() {
     h = `<div class="win" style="text-align:center">${fin(LAND.filter(k => g.log.some(x => DATA[Q[x[0]].si].k === k)), 1)}<p style="font-weight:800;font-size:19px">影が もとの星に もどった！</p><p class="big">${ok}<small> / ${n}問 正解</small></p><h2>${ok === n ? 'ぜんぶ正解！' : ok >= n * .7 ? 'いい調子！' : 'まちがいが見つかったぶん、のびるよ'}</h2>${hm ? `<p style="margin-top:8px"><span class="hm">${HM} このうち${hm}問は 半マル</span><br><small class="sub">計算でも正解したら、マルになるよ</small></p>` : ''}${us.length ? `<p style="margin-top:8px">★ クリア中：${us.map(u => u.n).join('、')}</p>` : ''}<p class="sub" style="margin-top:8px">${ng.length ? `まちがえた${ng.length}問は、あしたまた出るよ。` : '少し日をおいて、また確かめるね。'}</p></div>`;
   }
   rankUp(); save(); const rep = report(SHIP), P = play(ALL), tm = P.filter(i => { const r = rq(i); return r && r.s < 3 && r.d <= day(1); }).length;
-  $('#rb').innerHTML = h + gain(g) + (ng.length ? `<section class="wqs"><h3>まちがえた問題（${ng.length}問）</h3><p class="sub">おすと、答えと説明が出るよ。</p>${ng.map((x, i) => wq(x[0], x[2], x[3], !i)).join('')}</section>` : '') + guide(ng)
+  $('#rb').innerHTML = h + gain(g) + (ng.length ? `<section class="wqs"><h3>まちがえた問題（${ng.length}問）</h3>${ng.length > 1 ? '<p class="sub">よこにスワイプで、つぎの問題へ。</p>' : ''}${wsw(ng.map(x => wq(x[0], x[2], x[3])))}</section>` : '') + guide(ng)
     + `<p class="yk"><small>あしたの予告</small>${tm ? `復習が ${tm}問 まっているよ${tm > NQ ? `<small>1回${NQ}問ずつで大丈夫</small>` : ''}` : P.some(i => !rq(i)) ? '新しい問題に 進めるよ' : '好きな問題で、うでだめしだよ'}</p><div class="row" style="margin:14px 0 0"><button class="go" id="rh">地図にもどる</button></div>`
     + (rep ? `<div data-rep="${esc(rep)}" style="margin:10px 0 22px"><button class="sb" data-rs style="width:100%">今日のがんばりを、おうちの人に送る</button><div hidden>${lineB(rep)}<p class="sub">送る相手をえらぶまでは、どこにも送られないよ。</p></div></div>` : '');
   $('#rh').onclick = () => go('home'); if ($('#lts')) $('#lts').onclick = () => start(late, 'unit'); const lv = level(exp()); lv > (g.lv || lv) ? lvUp(g.lv, lv, 'res') : go('res');
@@ -1330,7 +1363,7 @@ function rev(t) { if (t !== undefined) RT = t;
   const bad = act(ALL).filter(i => S.r[i] && S.r[i].s === 0).sort((a, b) => S.r[b].x - S.r[a].x), days = [...Array(7)].map((_, k) => day(k - 6)), mx = Math.max(10, ...days.map(d => S.log[d]?.[0] || 0));
   const pb = play(bad), tab = `<div class="tb2" style="margin-bottom:16px">${['まちがえた問題', '進みぐあい', '引っこし・入試の日'].map((a, i) => `<button data-rt="${i}" aria-pressed="${i === RT}">${a}</button>`).join('')}</div>`;
   $('#vb').innerHTML = tab + (RT === 0 ? (bad.length ? `${pb.length ? `<button class="go" id="rvg">まちがえた問題を復習する<small>まちがいの多い ${Math.min(NQ, pb.length)}問</small></button>` : ''}
-<h3 style="margin:22px 0 4px">まちがえた問題ノート（${bad.length}問）</h3><p class="sub">教科をおすと、問題がならぶよ。問題をおすと、答えと説明が出るよ。</p>${DATA.map((s, i) => { const a = bad.filter(x => Q[x].si === i); return a.length ? fold('rv' + s.k, s.n, `${a.length}問`, a.map(x => wq(x)).join('')) : ''; }).join('')}
+<h3 style="margin:22px 0 4px">まちがえた問題ノート（${bad.length}問）</h3><p class="sub">教科をおすと、問題がならぶよ。<br>よこにスワイプで、つぎの問題へ。</p>${DATA.map((s, i) => { const a = bad.filter(x => Q[x].si === i); return a.length ? fold('rv' + s.k, s.n, `${a.length}問`, wsw(a.map(x => wq(x)))) : ''; }).join('')}
 <section><h3>単元をえらんで復習する</h3>${un.slice(0, 5).map(u => `<button class="un" data-x="${u.i}-${u.j}"><i class="st s1">!</i><span><b>${u.s}　${u.n}</b><small class="sub">まちがえたままの問題 ${u.bad}問</small></span></button>`).join('')}</section>` : `<p class="sub">${Object.keys(S.r).length ? 'まちがえたままの問題は、今はないよ。' : 'まだ記録がないよ。「今日の問題」からはじめよう。'}</p>`)
   : RT === 1 ? `<section style="margin-top:0"><h3>教科ごとの進みぐあい</h3>${DATA.map(s => { const a = act(s.u.flatMap(u => u.ids)); if (!a.length) return ''; const c = f => a.filter(i => S.r[i] && f(S.r[i].s)).length, g = c(v => v >= 3), y = c(v => v > 0 && v < 3), r = c(v => v === 0); return `<div class="sj"><span>${s.n}</span><div><i style="width:${g / a.length * 100}%;background:var(--clr)"></i><i style="width:${y / a.length * 100}%;background:var(--mid)"></i><i style="width:${r / a.length * 100}%;background:var(--red)"></i></div><span>${g}/${a.length} ★</span></div>`; }).join('')}<p class="sub">金＝クリア、水色＝とちゅう、赤＝まちがえたまま${narrow() ? '。いまの出題範囲だけの数だよ。' : ''}</p></section>
 <section><h3>この1週間に解いた数</h3>${days.map(d => { const L = S.log[d] || [0, 0]; return `<div class="sj"><span>${+d.slice(5, 7)}/${+d.slice(8)}</span><div><i style="width:${L[1] / mx * 100}%;background:var(--grn)"></i><i style="width:${(L[0] - L[1]) / mx * 100}%;background:var(--red)"></i></div><span>${L[0]}問</span></div>`; }).join('')}<p class="sub">緑＝正解、赤＝まちがい</p></section>`
