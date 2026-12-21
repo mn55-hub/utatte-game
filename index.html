@@ -903,6 +903,9 @@ const dot = v => v === 3 ? `<circle r="23" fill="#ffd166" opacity=".22"/><path d
   v === 1 ? `<path d="${STAR(16, .6)}" fill="var(--red)" stroke="#ffb3b8" stroke-width="1.500"/><text y="5">!</text>` : v === 2 ? `<circle r="15" fill="var(--mid)" opacity=".2"/><path d="${STAR(15, .55)}" fill="var(--mid)"/>` :
   `<path d="${STAR(12, .55)}" fill="#242a63" stroke="#b4baf5" stroke-width="1.600"${v === 4 ? ' stroke-dasharray="3 3" opacity=".6"' : ''}/>`;
 
+// 地図の右下に、工房の部屋と同じ絵（主人公が剣を持ち、相棒が たて／ランタンを持つ。育てた装備は工房と同じように光る）。本人「工房の部屋で見られるようなイラストを出してほしい。左下はキャラはいらないからロケットの絵だけでいい」
+// 新しい記録は足さない（今ある記録から出すだけ）。おすと工房へ
+const eqp = () => { const w = look(); return `<g id="eqp" role="button" tabindex="0" aria-label="主人公と相棒。おすと、工房・自分の部屋へ"><rect x="262" y="316" width="136" height="114" fill="#fff" opacity="0"/>${palS1(w, 'i', 288, 427, 62)}${heroS(w, 'i', 348, 426, 100)}</g>`; };
 function home() {
   const sei = DATA.map((s, i) => { const [x, y] = POS[i], vs = s.u.map(u => st(u.ids)), n = vs.filter(v => v === 3).length, m = vs.filter(v => v !== 4).length, { p, l } = SEI[i];
     return `<g role="button" tabindex="0" data-i="${i}" aria-label="${s.n}の星座 ${m}単元のうち${n}つクリア" transform="translate(${x} ${y})"><rect x="-72" y="-60" width="144" height="136" fill="#fff" opacity="0"/>
@@ -911,7 +914,7 @@ ${p.map(([a, b], j) => `<g transform="translate(${a} ${b})">${dot(vs[j])}</g>`).
 <g transform="translate(0 62)"><rect x="-35" y="-13" width="70" height="26" rx="13" fill="${n === 6 ? '#ffd166' : '#f2f3ff'}"/><text y="6" style="font-size:17px;fill:#15173d">${s.n}</text></g></g>`; }).join('');
   const lit = litN();
   $('#map').innerHTML = `<g id="tk" role="button" tabindex="0" aria-label="ボス戦" transform="translate(200 158)"><circle r="62" fill="#ffd166" opacity="${(.04 + lit / 30 * .4).toFixed(2)}"/>${kagP('ko', stg(1 - lit / 30), -34, 30, 62)}${kagP('ei', stg(1 - lit / 30), 36, 30, 62)}${kagP('sh', stg(1 - lit / 30), 0, 44, 88)}</g>${sei}
-<g transform="translate(56 380)"><g id="ship"><g transform="scale(.78) rotate(-8)">${ship(hull(), look())}</g>${palS1(look(), 'i', 74, 46, 52)}</g></g>`;
+<g transform="translate(56 380)"><g id="ship"><g transform="scale(.78) rotate(-8)">${ship(hull())}</g></g></g>${eqp()}`;
   const k = streak(), td = S.log[day()]?.[0] || 0;
   $('#fl').innerHTML = `<svg viewBox="-26 -32 52 62" aria-hidden="true">${flame(k.run)}</svg><b>${k.run}</b>日連続`; $('#fl').className = k.today ? '' : 'off';
   const sg = stageN(), oth = [1, 2, 3].some(n => n !== SHIP && hasR(n)); if (SG !== null && sg > SG) NWB = (SG ? '' : oth ? '特訓の部屋が ひらいたよ！' : '特訓の部屋と メニューが ひらいたよ！') + (SG || sg < 2 ? '' : '<br>') + (sg > 1 ? 'ボス戦が ひらいたよ！ メニューから行けるよ' : ''); SG = sg;
@@ -954,7 +957,7 @@ $('#nxg').onclick = e => { const d = e.target.closest('button')?.dataset; if (d?
 let SG = null, NWB = '';
 const OLDDAY = '2026-12-19', doneN = () => Math.max(Object.keys(S.r).length, Object.values(S.log).reduce((t, v) => t + v[0], 0)),
   stageN = () => { const n = doneN(); return n >= 20 || Object.keys(S.log).some(d => d !== day() || d < OLDDAY) ? 2 : n >= DAYQ || S.boss.length || kAny(SHIP) ? 1 : 0; };
-const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : isle(+g.dataset.i); };
+const tap = e => { const g = e.target.closest('g[role=button]'); if (!g || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); g.id === 'tk' ? bossIntro() : g.id === 'eqp' ? $('#toshop').click() : isle(+g.dataset.i); };
 $('#od').onclick = e => { setOD(!OD); recfg(e); };
 $('#tyo').onclick = e => { const b = e.target.closest('[data-y]'); if (!b) return; setTYP(b.dataset.y === '1'); recfg(e); };
 $('#iro').onclick = e => { const b = e.target.closest('[data-ir]'); if (!b) return; setIRO(b.dataset.ir === '1'); recfg(e); }; $('#nq').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; setNQ(+b.dataset.n); recfg(e); };
@@ -1642,11 +1645,11 @@ function report(n) {
     [can ? `できるようになった ${can}問` : fst ? `はじめての問題に ${fst}問正解` : '', k.run >= 2 ? `${k.run}日連続` : ''].filter(Boolean).join('／'),
     os.length ? `\nごはんのときに、聞いてみてね\n${os.map((i, j) => `${'①②③'[j]} ${OSA[i][0]}\n→ ${OSA[i][1]}`).join('\n')}\n思い出せたら「覚えてたね！」、忘れていたら「一緒に思い出そう」でOK${os.some(i => DATA[Q[i].si].k === 'ei') ? '（英語は、言い方がちがっても、意味が合っていればOK）' : ''}` : ''].filter(Boolean).join('\n');
 }
-// 1週間のまとめ（さいきんの7日分。新しい記録は足さず、今ある記録から作る）。本人「1週間くらいしたら、まとめて学習データを出して、LINEで送りたい」
+// 1週間のまとめ（さいきんの7日分。さいごの見出しは「ゲームから、おうちの人へ」＝子どものLINEから届くので、だれの言葉か分かるように。新しい記録は足さず、今ある記録から作る）。本人「1週間くらいしたら、まとめて学習データを出して、LINEで送りたい」
 // 「これから のばすところ」＝この7日にまちがえて、まだ正解していない問題の単元を、1教科に1つ（いちばん多い単元）。さいごに、おうちの人への ひとことを2つまで
 // 「どこがむずかしい？」は、同じ単元で2問以上まちがえたままのときだけ（おうちの人のページと同じ）。やらなかった日は「－」（「・」は区切りに見える）
 function weekly(n) {
-  const days = [...Array(7)].map((_, k) => day(k - 6)), dn = days.filter(d => S.log[d]?.[0]).length; if (!dn) return '';
+  const off = S.log[day(0)]?.[0] ? 0 : 1, days = [...Array(7)].map((_, k) => day(k - 6 - off)), dn = days.filter(d => S.log[d]?.[0]).length; if (!dn) return ''; // 今日まだやっていないときは、きのうまでの7日（今日が「－」にならないように）
   const sum = j => days.reduce((a, d) => a + (S.log[d]?.[j] || 0), 0), md = d => `${+d.slice(5, 7)}/${+d.slice(8)}`, inW = t => !!t && days.includes(dOf(t)), u = {}, bad = {};
   for (const h of S.hist) if (inW(h.e)) for (const i in h.u) u[i] = (u[i] || 0) + h.u[i][0];
   const sub = [...new Set(Object.entries(u).sort((a, b) => b[1] - a[1]).map(([i]) => lab(i)?.[0]).filter(Boolean))]; if (Object.keys(KD[n]).some(x => LVK(x) && KD[n][x].some(e => inW(e[0])))) sub.push('計算');
@@ -1657,7 +1660,7 @@ function weekly(n) {
     top && top[1] > 1 ? `「${top[0][1]}」は、「どこがむずかしい？」と聞いてみてね。教えなくても大丈夫。` : can ? `前にまちがえた問題が、${can}問できるようになったよ。「できるようになったね」と伝えるチャンス。` : ''].filter(Boolean);
   return [`【入試の星めぐり】1週間のまとめ ${md(days[0])}〜${md(days[6])}（ロケット${n}号）`, `7日のうち${dn}日${sum(2) ? `・あわせて${mins(sum(2))}` : ''}`, `${sum(0)}問中${sum(1)}問正解`,
     days.map(d => `${'日月火水木金土'[new Date(d + 'T00:00').getDay()]}${S.log[d]?.[0] ? '○' : '－'}`).join(' '), sub.join('・'), can ? `できるようになった ${can}問` : '',
-    nob.length ? `\nこれから のばすところ\n${nob.map(x => `・${x[0][0]}「${x[0][1]}」`).join('\n')}` : '', `\nおうちの人へ\n${tips.map(x => `・${x}`).join('\n')}`].filter(Boolean).join('\n');
+    nob.length ? `\nこれから のばすところ\n${nob.map(x => `・${x[0][0]}「${x[0][1]}」`).join('\n')}` : '', `\nゲームから、おうちの人へ\n${tips.map(x => `・${x}`).join('\n')}`].filter(Boolean).join('\n');
 }
 const SHR = !!navigator.share && self === top; // おうち用（Claude のページ）は、わくの中で動くので共有の画面を開けない。そこではボタンを出さない
 const lineB = t => `<div class="row" style="margin-top:10px"><a class="ln" href="https://line.me/R/share?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">LINEで送る</a>${SHR ? '<button class="sb" data-share>ほかの方法で送る</button>' : ''}<button class="sb" data-copy>文をコピー</button></div><p class="sub" role="status" data-msg></p>`;
