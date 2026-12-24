@@ -25,20 +25,22 @@ const NKD = [[3, '相棒の装備を作れる'], [7, '3回つづけて正解す�
 // ---------- 絵 ----------
 const FX = { l_i: 173, l_a: 205, l_w: 222, r_i: 183, r_a: 215, r_w: 158, d_i: 165, d_a: 190, d_w: 235, c_i: 215, c_a: 190, c_w: 235, d_x: 165, c_x: 215 }; // 足もとのまん中
 const CHA = { d_i: [172, 92], d_a: [246, 104], d_w: [252, 122], c_i: [243, 104], c_a: [228, 74], c_w: [226, 133] }; // 星のかざりの場所
+for (const k in SPM) Object.assign(EM[k], SPM[k]); // スペシャル武器を重ねる場所（spmap.js）
+const SPW = /^sp\d+$/, gkey = g => g ? GR[g] ? 'g' + GR[g].i : SPW.test(g) ? g : '' : ''; // 重ねる絵の名前（剣・たて・ランタンは g0〜、スペシャル武器は sp1〜）
 for (const k in EM) if ('lr'.includes(k[0]) && EM[k].c_aka) EM[k].c_aurora = EM[k].c_aka; // 限定の色（オーロラ）の絵は、赤の絵と同じ場所に重ねる
 const eim = (f, r) => `<image href="e/${f}.webp" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`;
 const spark = (x, y, r, i) => `<g transform="translate(${x} ${y})"><path class="tw" style="animation-delay:${-i * .45}s" d="M0-${r}L${r * .24}-${r * .24} ${r} 0 ${r * .24} ${r * .24} 0 ${r}-${r * .24} ${r * .24}-${r} 0-${r * .24}-${r * .24}Z" fill="#fff"/></g>`;
-// 1人ぶんの絵。k＝人とポーズ（l_i など）、g＝装備、lv＝その段階、c＝布の色、ch＝星のかざり
+// 1人ぶんの絵。k＝人とポーズ（l_i など）、g＝装備（スペシャル武器は sp1〜）、lv＝その段階、c＝布の色、ch＝星のかざり
 function body(k, g, lv, c, ch) {
-  const e = EM[k], gi = g && GR[g] && e['g' + GR[g].i], o = gi && [gi[0] + gi[2] / 2, gi[1] + gi[3] / 2, Math.max(gi[2], gi[3])];
-  return (gi && e.n ? eim(k + '_n', e.n) : eim(k, e.b)) + (c && e['c_' + c] ? eim(`${k}_${c}`, e['c_' + c]) : '') + (gi ? (lv > 1 ? `<circle cx="${o[0]}" cy="${o[1]}" r="${o[2] * (lv > 2 ? .95 : .75)}" fill="url(#gl${GR[g].i})"/>` : '') + eim(`${k}_g${GR[g].i}`, gi) + (lv > 2 ? spark(gi[0] + gi[2] * .9, gi[1] + 4, 20, 0) + spark(gi[0] + 2, gi[1] + gi[3] * .42, 14, 1) + spark(gi[0] + gi[2] * .8, gi[1] + gi[3] * .86, 12, 2) : '') : '')
+  const e = EM[k], gk = gkey(g), gi = gk && e[gk], sp = gi && !GR[g], o = gi && [gi[0] + gi[2] / 2, gi[1] + gi[3] / 2, Math.max(gi[2], gi[3])];
+  return (gi && e.n ? eim(k + '_n', e.n) : eim(k, e.b)) + (c && e['c_' + c] ? eim(`${k}_${c}`, e['c_' + c]) : '') + (gi ? (lv > 1 ? `<circle cx="${o[0]}" cy="${o[1]}" r="${o[2] * (sp ? .5 : lv > 2 ? .95 : .75)}" fill="url(#gl${sp ? 4 : GR[g].i})"${sp ? ' opacity=".6"' : ''}/>` : '') + eim(`${k}_${gk}`, gi) + (lv > 2 ? spark(gi[0] + gi[2] * .9, gi[1] + 4, 20, 0) + spark(gi[0] + 2, gi[1] + gi[3] * .42, 14, 1) + spark(gi[0] + gi[2] * .8, gi[1] + gi[3] * .86, 12, 2) : '') : '')
     + (ch && CHA[k] ? `<path d="${STAR(25, .52)}" transform="translate(${CHA[k][0] + PD} ${CHA[k][1] + PD})" fill="#f2b75d" stroke="#2a1408" stroke-width="7" stroke-linejoin="round"/>` : '');
 }
 // x＝まん中、b＝足もと、h＝立っているときの高さ（ポーズが変わっても、体の大きさは同じ）
 const put = (k, x, b, h, d) => { const z = h / 460; return `<g transform="translate(${x} ${b}) scale(${z.toFixed(4)}) translate(${-(FX[k] + PD)} ${-(EM[k].s[1] + PD)})">${d}</g>`; };
 const who = w => w.hero === 'h_r' ? 'r' : 'l', dyeOf = (w, t) => IT[w[t]]?.col2;
 // 主人公（w.look＝'chibi' のときは、着せかえできる ちび宇宙飛行士）。p＝ i かまえ・a こうげき・w 決めポーズ
-const heroS = (w, p, x, b, h) => w.look === 'chibi' ? `<g transform="translate(${x} ${b - h * .4}) scale(${(h / 168).toFixed(3)})">${hero(w, p !== 'i')}</g>` : put(`${who(w)}_${p}`, x, b, h, body(`${who(w)}_${p}`, w.sw, w.lv?.[w.sw], dyeOf(w, 'muf')));
+const heroS = (w, p, x, b, h) => w.look === 'chibi' ? `<g transform="translate(${x} ${b - h * .4}) scale(${(h / 168).toFixed(3)})">${hero(w, p !== 'i')}</g>` : put(`${who(w)}_${p}`, x, b, h, body(`${who(w)}_${p}`, w.sp || w.sw, w.sp ? 3 : w.lv?.[w.sw], dyeOf(w, 'muf')));
 const palS1 = (w, p, x, b, h) => { const d = w.pal === 'p_dog' ? 'd' : w.pal === 'p_cat' ? 'c' : ''; if (!d) return ''; const g = d === 'd' ? w.ta : w.la; return put(`${d}_${p}`, x, b, h, p === 'x' ? eim(`${d}_x`, EM[`${d}_x`].b) : body(`${d}_${p}`, g, GR[g]?.i === 5 ? 3 : w.lv?.[g], dyeOf(w, d === 'd' ? 'sca' : 'hod'), w.cha)); };
 // 顔（四角い絵。y＝上のはし、h＝高さ）
 const bust = (w, joy, x, y, h) => { const k = `${who(w)}_${joy ? 'j' : 'f'}`, e = EM[k], c = dyeOf(w, 'muf'), z = h / e.s[1]; return `<g transform="translate(${x - e.s[0] * z / 2} ${y}) scale(${z.toFixed(4)}) translate(${-PD} ${-PD})">${eim(k, e.b)}${c && e['c_' + c] ? eim(`${k}_${c}`, e['c_' + c]) : ''}</g>`; };
@@ -50,8 +52,8 @@ const ship = (c, w) => `<g><path d="M-46 2Q-82 14-46 26Z" fill="#ff8a3d"/><path 
 const kagP = (k, s, x, b, h) => { const n = s > 2 ? 'h_' + k : 'k_' + k, e = EM[n].s, z = h / (s > 2 ? 400 : 450); return `<image href="e/${s > 2 ? n : n + s}.webp" x="${(x - e[0] * z / 2).toFixed(1)}" y="${(b - e[1] * z).toFixed(1)}" width="${(e[0] * z).toFixed(1)}" height="${(e[1] * z).toFixed(1)}"/>`; };
 const stg = h => h > .67 ? 0 : h > .34 ? 1 : 2; // のこりの影の力（1〜0）→ おなかの星の明るさ
 const seen = new Map(), pre = a => { for (const f of a) if (!seen.has(f)) { const i = new Image(); i.src = `e/${f}.webp`; seen.set(f, i); } }; // 先に読んでおく
-function preW(w, ks) { const h = who(w), d = w.pal === 'p_cat' ? 'c' : 'd', g = [w.sw, d === 'd' ? w.ta : w.la], c = [dyeOf(w, 'muf'), dyeOf(w, d === 'd' ? 'sca' : 'hod')];
-  pre([h, d].flatMap((x, j) => ['i', 'a', 'w'].flatMap(p => { const k = `${x}_${p}`; return [GR[g[j]] && EM[k].n ? k + '_n' : k, GR[g[j]] && `${k}_g${GR[g[j]].i}`, c[j] && `${k}_${c[j]}`].filter(Boolean); })).concat(ks.flatMap(k => [`k_${k}0`, `k_${k}1`, `k_${k}2`, `h_${k}`]))); }
+function preW(w, ks) { const h = who(w), d = w.pal === 'p_cat' ? 'c' : 'd', g = [w.sp || w.sw, d === 'd' ? w.ta : w.la], c = [dyeOf(w, 'muf'), dyeOf(w, d === 'd' ? 'sca' : 'hod')];
+  pre([h, d].flatMap((x, j) => ['i', 'a', 'w'].flatMap(p => { const k = `${x}_${p}`; const q = gkey(g[j]), on = q && EM[k][q]; return [on && EM[k].n ? k + '_n' : k, on && `${k}_${q}`, c[j] && `${k}_${c[j]}`].filter(Boolean); })).concat(ks.flatMap(k => [`k_${k}0`, `k_${k}1`, `k_${k}2`, `h_${k}`]))); }
 
 // ---------- バトルの場面 ----------
 const gnd = (x, w) => `<ellipse cx="${x}" cy="177" rx="${w}" ry="5.500" fill="#0d0f2b" opacity=".38"/>`;
