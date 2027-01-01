@@ -765,6 +765,7 @@ body.aka .awk.ura::after{color:#34399a}
 <script src="manabi2.js"></script>
 <script src="manabi3.js"></script>
 <script src="rika.js"></script>
+<script src="kasei.js"></script>
 <script src="q7.js"></script>
 <script src="q8.js"></script>
 <script src="q9.js"></script>
@@ -1043,6 +1044,7 @@ function answer(c) {
   f.querySelector('h3').innerHTML = ok ? `${!G.te ? '○ 正解！' : half(id) && !again ? `${HM} 半マル！ 手順は バッチリ` : '○ 手順は バッチリ！'}${cn ? ` <span style="white-space:nowrap;margin-left:6px">${COIN} +${cn}${G.mn ? `　${matI(G.mn[0])} +${G.mn[1]}` : ''}</span>` : ''}` : c === -1 ? (G.te ? '手順を見て覚えよう' : '答えを見て覚えよう') : '× ざんねん';
   f.querySelector('p').innerHTML = `${bm ? `<span class="bm">${bm}</span>` : ''}${G.bonus === 1 ? `<span class="bm">1日ぶん達成！ 素材が5つとも +1</span>` : ''}` + (G.te ? (ok ? '' : '<b>上の番号が、正しい順番だよ。</b><br>') + fmt(TEJUN[id].w) + (ok && half(id) ? '<br><b>おでかけモードをオフにして、計算でも正解したら、マルになるよ。</b>' : '') : G.mode === 'boss' ? '' : (ok ? '' : `<b>答え：${fmt(q.c[0])}</b><br>${c === -2 ? `<span style="opacity:.85">あなたの答え：${esc(G.tv)}</span><br>` : ''}`) + fmt(q.e) + (G.st ? (ok ? '<br><b>1歩ずつで解けたね！ あした、ひとりで解いてみよう。</b>' : '') : !ok && STEP[id] ? '<br><b>つぎに出たら、「1歩ずつ解く」もためしてみよう。</b>' : '') + (!RULE[id] || again ? '' : nk ? '<br><b>似た問題を、もう1問出すね。ルールをたしかめよう！</b>' : ok && S.r[id].s < 3 ? `<br><b>大事なルールなので、また出るよ。クリアまで、あと${3 - S.r[id].s}回。</b>` : ''));
   if (TKQ[id] !== undefined && G.mode !== 'boss') f.querySelector('p').insertAdjacentHTML('beforeend', tkPic(TOKUSAN[TKQ[id]], !ok && c > 0 && NPREF[q.c[c]] ? q.c[c] : '')); // 特産物の問題は、地図と絵で場所を見せる
+  if (KSQ.has(id) && G.mode !== 'boss') f.querySelector('p').insertAdjacentHTML('beforeend', KSF); // 火成岩の問題は、覚え方の図を見せる
   if (G.bonus) G.bonus = 2; $('#luck').hidden = !ok || again || !!G.te || !!G.ty || !!G.wo || !!G.st || G.mode === 'boss'; $('#tl').hidden = true; hold();
   $('#nx').focus({ preventScroll: true });
 }
@@ -1249,7 +1251,7 @@ document.addEventListener('visibilitychange', () => { if (!KP || KP.end) return;
 const kWeek = n => { const t = Date.now() - 7 * 864e5, out = []; for (const k in KD[n]) { const a = KD[n][k].filter(e => e[0] > t); if (!a.length || !LVK(k)) continue; const g = a.filter(e => e[1] >= 8 && e[2]), up = g.length > 1 && g.at(-1)[2] <= g[0][2] * .9; out.push({ k, n: a.length, ok: a.at(-1)[1], t: a.at(-1)[0], up: up ? [g[0][2], g.at(-1)[2]] : null }); } return out.sort((x, y) => y.t - x.t); };
 
 // ---------- 結果 ----------
-const card = (id, mine, tj, bare) => { const q = Q[id], hd = bare ? '' : `<p class="sub">${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</p><p>${fmt(q.t)}</p>`; if (tj) return `<div class="ans">${hd}${TEJUN[id].s.map((s, i) => `<p class="a">${i + 1}．${fmt(s)}</p>`).join('')}<p>${fmt(TEJUN[id].w)}</p>${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; return `<div class="ans">${hd}${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p>${TKQ[id] !== undefined ? tkPic(TOKUSAN[TKQ[id]], NPREF[mine] ? mine : '') : ''}<p>${fmt(q.e)}</p>${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
+const card = (id, mine, tj, bare) => { const q = Q[id], hd = bare ? '' : `<p class="sub">${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</p><p>${fmt(q.t)}</p>`; if (tj) return `<div class="ans">${hd}${TEJUN[id].s.map((s, i) => `<p class="a">${i + 1}．${fmt(s)}</p>`).join('')}<p>${fmt(TEJUN[id].w)}</p>${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; return `<div class="ans">${hd}${mine ? `<p class="sub">自分の答え：${fmt(mine)}</p>` : ''}<p class="a">${fmt(q.c[0])}</p>${TKQ[id] !== undefined ? tkPic(TOKUSAN[TKQ[id]], NPREF[mine] ? mine : '') : ''}<p>${fmt(q.e)}</p>${KSQ.has(id) ? KSF : ''}${S.r[id]?.w && STEP[id] ? `<p class="sub">1歩ずつで、はじめにつまずいた所：${STEP[id][S.r[id].w - 1][0]}</p>` : ''}${MOF[id] ? `<button class="ml" data-m="${MOF[id].id}">学習ページ「${MOF[id].n}」を見る</button>` : ''}</div>`; };
 // wq＝まちがえた問題のカード（答えと説明つき）、wsw＝カードを よこにスワイプする形に並べる、fold＝おりたたみ（画面を書き直しても、開いたままにする）
 const FOPEN = new Set();
 const wq = (id, mine, tj) => { const q = Q[id]; return `<div class="wq"><p class="qt">${fmt(q.t)}</p><small>${DATA[q.si].n}　${uname(q)}${tj ? '・手順' : ''}</small>${card(id, mine, tj, 1)}</div>`; };
